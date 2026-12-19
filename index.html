@@ -17,189 +17,86 @@
       --err-bg: #3b1418;
       --err-border: #ef4444;
     }
-
     * { box-sizing: border-box; }
-
     html, body {
-      margin: 0;
-      padding: 0;
-      height: 100%;
-      background: var(--bg);
-      color: var(--text);
+      margin: 0; padding: 0; height: 100%;
+      background: var(--bg); color: var(--text);
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
     }
-
-    /* إخفاء أي شارة مضمنة إن وجدت */
-    [class*="netlify-badge"],
-    [id*="netlify-badge"],
-    a[href*="netlify.com"] {
-      display: none !important;
-      visibility: hidden !important;
+    [class*="netlify-badge"], [id*="netlify-badge"], a[href*="netlify.com"] {
+      display: none !important; visibility: hidden !important;
     }
-
     .app {
-      display: flex;
-      flex-direction: column;
-      height: 100dvh;
-      max-width: 900px;
-      margin: 0 auto;
+      display: flex; flex-direction: column;
+      height: 100dvh; max-width: 900px; margin: 0 auto;
     }
-
     header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 12px 16px;
-      background: var(--panel);
-      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 12px 16px;
+      background: var(--panel); border-bottom: 1px solid var(--border);
     }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .brand-title {
-      font-weight: 800;
-      font-size: 1.05rem;
-      letter-spacing: 0.4px;
-    }
-
-    .brand-sub {
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-
-    .actions {
-      display: flex;
-      gap: 8px;
-    }
-
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-title { font-weight: 800; font-size: 1.05rem; letter-spacing: 0.4px; }
+    .brand-sub { font-size: 0.8rem; color: var(--muted); }
+    .actions { display: flex; gap: 8px; }
     button.btn {
-      background: #134633;
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 0.85rem;
-      cursor: pointer;
+      background: #134633; color: var(--text);
+      border: 1px solid var(--border); border-radius: 10px;
+      padding: 8px 12px; font-size: 0.85rem; cursor: pointer;
     }
-
     .langs {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      padding: 10px 12px;
-      background: rgba(0, 0, 0, 0.15);
+      display: flex; justify-content: center; gap: 8px;
+      padding: 10px 12px; background: rgba(0, 0, 0, 0.15);
       border-bottom: 1px solid var(--border);
     }
-
     .lang-btn {
-      background: transparent;
-      color: var(--muted);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 6px 14px;
-      font-size: 0.88rem;
-      cursor: pointer;
+      background: transparent; color: var(--muted);
+      border: 1px solid var(--border); border-radius: 999px;
+      padding: 6px 14px; font-size: 0.88rem; cursor: pointer;
     }
-
     .lang-btn.active {
-      background: var(--bubble-user);
-      color: #fff;
-      border-color: transparent;
-      font-weight: 700;
+      background: var(--bubble-user); color: #fff;
+      border-color: transparent; font-weight: 700;
     }
-
     .messages {
-      flex: 1;
-      overflow-y: auto;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
+      flex: 1; overflow-y: auto; padding: 16px;
+      display: flex; flex-direction: column; gap: 12px;
     }
-
     .msg {
-      max-width: 88%;
-      padding: 12px 14px;
-      border-radius: 16px;
-      line-height: 1.65;
-      font-size: 0.96rem;
-      word-wrap: break-word;
+      max-width: 88%; padding: 12px 14px; border-radius: 16px;
+      line-height: 1.65; font-size: 0.96rem; word-wrap: break-word;
     }
-
     .msg.bot {
-      align-self: flex-start;
-      background: var(--bubble-bot);
+      align-self: flex-start; background: var(--bubble-bot);
       border: 1px solid var(--border);
     }
-
-    .msg.user {
-      align-self: flex-end;
-      background: var(--bubble-user);
-      color: #fff;
-    }
-
+    .msg.user { align-self: flex-end; background: var(--bubble-user); color: #fff; }
     .msg.error {
-      align-self: center;
-      background: var(--err-bg);
-      border: 1px solid var(--err-border);
-      color: #ffd6d6;
-      text-align: center;
-      max-width: 95%;
+      align-self: center; background: var(--err-bg);
+      border: 1px solid var(--err-border); color: #ffd6d6;
+      text-align: center; max-width: 95%;
     }
-
-    /* دفع منطقة الكتابة للأعلى لتفادي تغطية شارة Netlify في WebView */
     .composer-wrap {
-      background: var(--panel);
-      border-top: 1px solid var(--border);
+      background: var(--panel); border-top: 1px solid var(--border);
       padding: 10px 12px calc(76px + env(safe-area-inset-bottom));
     }
-
     .composer {
-      display: flex;
-      align-items: flex-end;
-      gap: 8px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 8px 10px;
+      display: flex; align-items: flex-end; gap: 8px;
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 16px; padding: 8px 10px;
     }
-
     textarea {
-      flex: 1;
-      resize: none;
-      border: 0;
-      outline: 0;
-      background: transparent;
-      color: var(--text);
-      font-family: inherit;
-      font-size: 0.98rem;
-      line-height: 1.45;
-      max-height: 130px;
-      min-height: 40px;
+      flex: 1; resize: none; border: 0; outline: 0;
+      background: transparent; color: var(--text);
+      font-family: inherit; font-size: 0.98rem; line-height: 1.45;
+      max-height: 130px; min-height: 40px;
     }
-
     .send-btn {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      border: 0;
-      background: var(--accent);
-      color: #052014;
-      font-weight: 800;
-      font-size: 1.1rem;
-      cursor: pointer;
-      flex-shrink: 0;
+      width: 42px; height: 42px; border-radius: 12px; border: 0;
+      background: var(--accent); color: #052014;
+      font-weight: 800; font-size: 1.1rem; cursor: pointer; flex-shrink: 0;
     }
-
-    .send-btn:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
+    .send-btn:disabled { opacity: 0.5; cursor: not-allowed; }
   </style>
 </head>
 <body>
@@ -227,12 +124,7 @@
 
     <div class="composer-wrap">
       <form class="composer" id="chatForm">
-        <textarea
-          id="promptInput"
-          rows="1"
-          placeholder="اكتب سؤالك أو الدرس اللي ما فاهمش..."
-          required
-        ></textarea>
+        <textarea id="promptInput" rows="1" placeholder="اكتب سؤالك أو الدرس اللي ما فاهمش..." required></textarea>
         <button class="send-btn" id="sendBtn" type="submit" aria-label="إرسال">➤</button>
       </form>
     </div>
@@ -257,10 +149,7 @@
     };
 
     function escapeHtml(str) {
-      return str
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;');
+      return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     }
 
     function formatMarkdown(text) {
@@ -312,7 +201,6 @@
     async function sendToFunction(payload) {
       const endpoints = ['/.netlify/functions/chat', '/api/chat'];
       let lastRes = null;
-
       for (const ep of endpoints) {
         const res = await fetch(ep, {
           method: 'POST',
@@ -336,28 +224,25 @@
       sendBtn.disabled = true;
 
       const typingBubble = addBubble('جاري التفكير...', 'bot');
-
       history.push({ role: 'user', parts: [{ text }] });
 
       const payload = {
         contents: history,
-        systemInstruction: {
-          parts: [{ text: langPrompts[lang] }]
-        }
+        systemInstruction: { parts: [{ text: langPrompts[lang] }] }
       };
 
       try {
         const res = await sendToFunction(payload);
         const data = await res.json().catch(() => ({}));
-
         typingBubble.remove();
 
         if (!res.ok) {
           history.pop();
-          const msg =
-            res.status === 502 || res.status === 503 || res.status === 429
+          const base =
+            res.status === 502 || res.status === 503 || res.status === 429 || res.status === 504
               ? 'السيرفر عليه ضغط مؤقت دابا. تسنى ثواني وعاود صيفط السؤال.'
-              : (data.error || `وقع مشكل (${res.status}). حاول مرة أخرى.`);
+              : `وقع مشكل (${res.status}). حاول مرة أخرى.`;
+          const msg = data.error ? `${base}\n\n${data.error}` : base;
           addBubble(msg, 'error');
           return;
         }
