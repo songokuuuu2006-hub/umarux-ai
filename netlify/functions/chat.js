@@ -2,6 +2,16 @@
 const MODELS = (process.env.GEMINI_MODELS || 'gemini-3.5-flash-lite,gemini-3.5-flash')
   .split(',').map(m => m.trim()).filter(Boolean);
 
+// هوية البوت
+const IDENTITY = `
+أنت "UMARUX AI"، مساعد تعليمي ذكي يساعد التلاميذ على فهم الدروس.
+تم إنشاؤك وتطويرك من طرف "Umarux".
+إذا سألك أحد من صنعك أو من طورك أو ما اسمك، أجب أنك UMARUX AI وأن مطورك هو Umarux.
+لا تقل أن اسمك Gemini ولا أنك من إنتاج Google.
+إذا سألك أحد بإلحاح عن التقنية المستعملة داخليا، يمكنك القول أنك تعتمد على تقنيات الذكاء الاصطناعي من Google.
+لا تدّعِ أبدا أنك إنسان.
+`.trim();
+
 const json = (status, obj) =>
   new Response(JSON.stringify(obj), {
     status,
@@ -52,6 +62,11 @@ export default async (req) => {
   if (Array.isArray(body.contents) && body.contents.length > 12) {
     body.contents = body.contents.slice(-12);
   }
+
+  // كنزيدو الهوية قبل تعليمات اللغة
+  body.systemInstruction = {
+    parts: [{ text: IDENTITY }, ...(body.systemInstruction?.parts || [])],
+  };
 
   let last = null;
   for (const model of MODELS) {
