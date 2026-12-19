@@ -2,47 +2,57 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>UMARUX AI — نفهمك قبل ما نجاوبك</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-dark: #051610;
-      --bg-card: #0b261d;
-      --bg-elevated: #113529;
-      --emerald: #10b981;
-      --gold: #f59e0b;
-      --text-main: #f0fdf4;
-      --text-muted: #9ca3af;
-      --border: rgba(16, 185, 129, 0.22);
-      --danger: #ef4444;
+      --bg: #072219;
+      --panel: #0d3124;
+      --bubble-bot: #113d2d;
+      --bubble-user: #16a34a;
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #f3faf6;
+      --muted: #b7d4c4;
+      --accent: #22c55e;
+      --err-bg: #3b1418;
+      --err-border: #ef4444;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; }
 
-    body {
-      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
-      background: radial-gradient(circle at top, #0c2e22 0%, var(--bg-dark) 70%);
-      color: var(--text-main);
-      height: 100dvh;
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+
+    /* إخفاء أي شارة مضمنة إن وجدت */
+    [class*="netlify-badge"],
+    [id*="netlify-badge"],
+    a[href*="netlify.com"] {
+      display: none !important;
+      visibility: hidden !important;
+    }
+
+    .app {
       display: flex;
       flex-direction: column;
-      overflow: hidden;
+      height: 100dvh;
+      max-width: 900px;
+      margin: 0 auto;
     }
 
-    /* Header */
     header {
-      background: rgba(5, 22, 16, 0.88);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      z-index: 10;
+      gap: 12px;
+      padding: 12px 16px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
     }
 
     .brand {
@@ -51,388 +61,326 @@
       gap: 10px;
     }
 
-    .logo-svg {
-      width: 38px;
-      height: 38px;
-      flex-shrink: 0;
-    }
-
-    .brand-text h1 {
-      font-size: 1.05rem;
+    .brand-title {
       font-weight: 800;
-      letter-spacing: 0.5px;
-      color: #fff;
-      line-height: 1.1;
+      font-size: 1.05rem;
+      letter-spacing: 0.4px;
     }
 
-    .brand-text p {
-      font-size: 0.72rem;
-      color: var(--emerald);
-      font-weight: 600;
+    .brand-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
     }
 
-    .header-actions {
+    .actions {
       display: flex;
-      align-items: center;
-      gap: 6px;
+      gap: 8px;
     }
 
-    .icon-btn {
-      background: var(--bg-elevated);
+    button.btn {
+      background: #134633;
+      color: var(--text);
       border: 1px solid var(--border);
-      color: var(--text-main);
-      padding: 7px 11px;
       border-radius: 10px;
-      font-family: inherit;
-      font-size: 0.78rem;
-      font-weight: 700;
+      padding: 8px 12px;
+      font-size: 0.85rem;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      transition: all 0.2s;
     }
 
-    .icon-btn:hover { background: #164435; border-color: var(--emerald); }
-
-    /* Language Toggle Bar */
-    .lang-bar {
+    .langs {
       display: flex;
       justify-content: center;
-      gap: 6px;
-      padding: 8px 12px;
-      background: rgba(11, 38, 29, 0.6);
-      border-bottom: 1px solid rgba(255,255,255,0.05);
+      gap: 8px;
+      padding: 10px 12px;
+      background: rgba(0, 0, 0, 0.15);
+      border-bottom: 1px solid var(--border);
     }
 
     .lang-btn {
       background: transparent;
-      border: 1px solid transparent;
-      color: var(--text-muted);
-      padding: 4px 12px;
-      border-radius: 20px;
-      font-family: inherit;
-      font-size: 0.78rem;
-      font-weight: 700;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.88rem;
       cursor: pointer;
     }
 
     .lang-btn.active {
-      background: var(--emerald);
-      color: #03150e;
+      background: var(--bubble-user);
+      color: #fff;
+      border-color: transparent;
+      font-weight: 700;
     }
 
-    /* Chat Area */
-    #chatContainer {
+    .messages {
       flex: 1;
       overflow-y: auto;
       padding: 16px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
-      scroll-behavior: smooth;
+      gap: 12px;
     }
-
-    .welcome-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 22px 16px;
-      text-align: center;
-      margin: auto 0;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
-    }
-
-    .welcome-card .logo-svg {
-      width: 58px;
-      height: 58px;
-      margin: 0 auto 10px;
-    }
-
-    .welcome-card h2 { font-size: 1.25rem; margin-bottom: 4px; }
-    .welcome-card .slogan { color: var(--emerald); font-size: 0.92rem; margin-bottom: 14px; font-weight: 700; }
-
-    .chips-group {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 7px;
-      margin-top: 12px;
-    }
-
-    .chip {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      color: var(--text-main);
-      padding: 6px 13px;
-      border-radius: 20px;
-      font-family: inherit;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-
-    .chip:hover { border-color: var(--emerald); background: #144233; }
 
     .msg {
       max-width: 88%;
-      padding: 11px 14px;
+      padding: 12px 14px;
       border-radius: 16px;
-      font-size: 0.92rem;
       line-height: 1.65;
-      white-space: pre-wrap;
+      font-size: 0.96rem;
       word-wrap: break-word;
     }
 
-    .msg.user {
+    .msg.bot {
       align-self: flex-start;
-      background: var(--emerald);
-      color: #03150e;
-      font-weight: 600;
-      border-bottom-right-radius: 4px;
+      background: var(--bubble-bot);
+      border: 1px solid var(--border);
     }
 
-    .msg.ai {
+    .msg.user {
       align-self: flex-end;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      color: var(--text-main);
-      border-bottom-left-radius: 4px;
+      background: var(--bubble-user);
+      color: #fff;
     }
 
     .msg.error {
       align-self: center;
-      background: rgba(239, 68, 68, 0.15);
-      border: 1px solid var(--danger);
-      color: #fecaca;
-      font-size: 0.84rem;
+      background: var(--err-bg);
+      border: 1px solid var(--err-border);
+      color: #ffd6d6;
       text-align: center;
+      max-width: 95%;
     }
 
-    /* Input Area */
-    .input-area {
-      background: rgba(5, 22, 16, 0.92);
+    /* دفع منطقة الكتابة للأعلى لتفادي تغطية شارة Netlify في WebView */
+    .composer-wrap {
+      background: var(--panel);
       border-top: 1px solid var(--border);
-      padding: 10px 12px;
+      padding: 10px 12px calc(76px + env(safe-area-inset-bottom));
+    }
+
+    .composer {
       display: flex;
-      gap: 8px;
       align-items: flex-end;
+      gap: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 8px 10px;
     }
 
     textarea {
       flex: 1;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      color: var(--text-main);
-      border-radius: 14px;
-      padding: 10px 14px;
-      font-family: inherit;
-      font-size: 0.92rem;
       resize: none;
-      max-height: 110px;
-      outline: none;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.98rem;
+      line-height: 1.45;
+      max-height: 130px;
+      min-height: 40px;
     }
 
-    textarea:focus { border-color: var(--emerald); }
-
-    #sendBtn {
-      background: var(--emerald);
-      color: #03150e;
-      border: none;
-      border-radius: 14px;
-      width: 44px;
-      height: 44px;
-      font-size: 1.1rem;
+    .send-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      border: 0;
+      background: var(--accent);
+      color: #052014;
       font-weight: 800;
+      font-size: 1.1rem;
       cursor: pointer;
       flex-shrink: 0;
-      transition: 0.2s;
     }
 
-    #sendBtn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .send-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
   </style>
 </head>
 <body>
-
-  <header>
-    <div class="brand">
-      <svg class="logo-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M50 5L90 27.5V72.5L50 95L10 72.5V27.5L50 5Z" fill="#0B261D" stroke="#10B981" stroke-width="5"/>
-        <path d="M32 32V56C32 65.9411 40.0589 74 50 74C59.9411 74 68 65.9411 68 56V32" stroke="#10B981" stroke-width="7" stroke-linecap="round"/>
-        <path d="M50 20L53.5 30.5L64 34L53.5 37.5L50 48L46.5 37.5L36 34L46.5 30.5L50 20Z" fill="#F59E0B"/>
-      </svg>
-      <div class="brand-text">
-        <h1>UMARUX AI</h1>
-        <p>نفهمك قبل ما نجاوبك.</p>
+  <div class="app">
+    <header>
+      <div class="brand">
+        <div>
+          <div class="brand-title">UMARUX AI</div>
+          <div class="brand-sub">نفهمك قبل ما نجاوبك.</div>
+        </div>
       </div>
+      <div class="actions">
+        <button class="btn" id="resetBtn" type="button">جديد</button>
+        <button class="btn" id="shareBtn" type="button">مشاركة</button>
+      </div>
+    </header>
+
+    <div class="langs" role="tablist">
+      <button class="lang-btn active" data-lang="darija" type="button">الدارجة</button>
+      <button class="lang-btn" data-lang="ar" type="button">العربية</button>
+      <button class="lang-btn" data-lang="fr" type="button">Français</button>
     </div>
 
-    <div class="header-actions">
-      <button id="shareBtn" class="icon-btn" title="مشاركة الرابط">مشاركة</button>
-      <button id="resetBtn" class="icon-btn" title="محادثة جديدة">↺</button>
-    </div>
-  </header>
+    <main class="messages" id="messages"></main>
 
-  <div class="lang-bar">
-    <button class="lang-btn active" data-lang="darija">الدارجة</button>
-    <button class="lang-btn" data-lang="arabic">العربية</button>
-    <button class="lang-btn" data-lang="french">Français</button>
+    <div class="composer-wrap">
+      <form class="composer" id="chatForm">
+        <textarea
+          id="promptInput"
+          rows="1"
+          placeholder="اكتب سؤالك أو الدرس اللي ما فاهمش..."
+          required
+        ></textarea>
+        <button class="send-btn" id="sendBtn" type="submit" aria-label="إرسال">➤</button>
+      </form>
+    </div>
   </div>
 
-  <main id="chatContainer">
-    <div class="welcome-card" id="welcomeCard">
-      <svg class="logo-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M50 5L90 27.5V72.5L50 95L10 72.5V27.5L50 5Z" fill="#0B261D" stroke="#10B981" stroke-width="5"/>
-        <path d="M32 32V56C32 65.9411 40.0589 74 50 74C59.9411 74 68 65.9411 68 56V32" stroke="#10B981" stroke-width="7" stroke-linecap="round"/>
-        <path d="M50 20L53.5 30.5L64 34L53.5 37.5L50 48L46.5 37.5L36 34L46.5 30.5L50 20Z" fill="#F59E0B"/>
-      </svg>
-      <h2>مرحبا بيك فـ UMARUX AI</h2>
-      <p class="slogan">«نفهمك قبل ما نجاوبك.»</p>
-      <p style="font-size: 0.85rem; color: var(--text-muted);">اختار المستوى ديالك أو كتب سؤالك مباشرة باش نبداو التشخيص:</p>
-      <div class="chips-group">
-        <button class="chip" onclick="quickStart('أنا فـ 1AC وما فاهمش درس الرياضيات')">1AC رياضيات</button>
-        <button class="chip" onclick="quickStart('أنا فـ 2AC وعندي مشكل فـ SVT')">2AC SVT</button>
-        <button class="chip" onclick="quickStart('أنا فـ 3AC عندي مشكل فـ الفيزياء')">3AC فيزياء</button>
-        <button class="chip" onclick="quickStart('أنا فـ 1Bac علوم، بغيت نفهم درس')">1Bac علوم</button>
-        <button class="chip" onclick="quickStart('أنا فـ 2Bac وبغيت نراجع')">2Bac</button>
-        <button class="chip" onclick="quickStart('أنا طالب جامعي وبغيت نفهم واحد الدرس')">جامعي</button>
-      </div>
-    </div>
-  </main>
-
-  <form class="input-area" id="chatForm">
-    <textarea id="userInput" rows="1" placeholder="كتب سؤالك أو الدرس اللي ما فاهمش..."></textarea>
-    <button id="sendBtn" type="submit">➤</button>
-  </form>
-
   <script>
-    const chatContainer = document.getElementById('chatContainer');
-    const welcomeCard = document.getElementById('welcomeCard');
-    const chatForm = document.getElementById('chatForm');
-    const userInput = document.getElementById('userInput');
+    const messagesEl = document.getElementById('messages');
+    const formEl = document.getElementById('chatForm');
+    const inputEl = document.getElementById('promptInput');
     const sendBtn = document.getElementById('sendBtn');
+    const resetBtn = document.getElementById('resetBtn');
     const shareBtn = document.getElementById('shareBtn');
+    const langBtns = Array.from(document.querySelectorAll('.lang-btn'));
 
-    let currentLang = 'darija';
+    let lang = 'darija';
     let history = [];
-    let isWaiting = false;
 
-    function getSystemPrompt() {
-      const langRule =
-        currentLang === 'darija'
-          ? 'تجاوب بالدارجة المغربية المبسطة والراقية، مع الحفاظ على المصطلحات العلمية بالفرنسية عند الحاجة.'
-          : currentLang === 'french'
-          ? 'Réponds en français clair et pédagogique adapté au système éducatif marocain.'
-          : 'أجب باللغة العربية الفصحى المبسطة والواضحة.';
+    const langPrompts = {
+      darija: 'أجب بالدارجة المغربية المبسطة والواضحة للتلاميذ.',
+      ar: 'أجب بالعربية الفصحى المبسطة والواضحة للتلاميذ.',
+      fr: 'Réponds en français simple et clair pour des élèves.'
+    };
 
-      return `أنت UMARUX AI، مساعد تعليمي مغربي ذكي. شعارك الرسمي: "نفهمك قبل ما نجاوبك."
-القواعد الصارمة:
-1. ${langRule}
-2. قبل ما تشرح أي درس، شخّص أولاً: المستوى الدراسي، المادة، الدرس، وبالضبط فين لقى التلميذ صعوبة (إلا ما قالهمش كاملين، سولو عليهم باختصار قبل ما تبدا الشرح).
-3. فاش تشرح، اشرح خطوة بخطوة وبأمثلة بسيطة تناسب عمر التلميذ.
-4. سالي كل شرح بـ تمرين واحد فقط (ماشي جوج وماشي ثلاثة).
-5. إلا سولك المستخدم على شي حاجة ما عندهاش علاقة بالقراية والتعليم، اعتذر بأدب وقول ليه راك مخصص غير للدراسة.
-6. ما تطلبش معلومات شخصية غير ضرورية.`;
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
     }
 
-    function appendMessage(text, role) {
-      if (welcomeCard) welcomeCard.style.display = 'none';
+    function formatMarkdown(text) {
+      return escapeHtml(text)
+        .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+        .replace(/\*(.+?)\*/g, '<em>$1</em>')
+        .replace(/\n/g, '<br>');
+    }
+
+    function addBubble(text, role = 'bot') {
       const div = document.createElement('div');
       div.className = `msg ${role}`;
-      div.textContent = text;
-      chatContainer.appendChild(div);
-      chatContainer.scrollTop = chatContainer.scrollHeight;
+      div.innerHTML = role === 'bot' ? formatMarkdown(text) : escapeHtml(text).replace(/\n/g, '<br>');
+      messagesEl.appendChild(div);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
       return div;
     }
 
-    async function sendMessage(text) {
-      if (!text.trim() || isWaiting) return;
-
-      isWaiting = true;
-      sendBtn.disabled = true;
-      appendMessage(text, 'user');
-      history.push({ role: 'user', parts: [{ text }] });
-      userInput.value = '';
-      userInput.style.height = 'auto';
-
-      const loadingMsg = appendMessage('كنفهم سؤالك...', 'ai');
-
-      try {
-        const res = await fetch('/api/chat', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            systemInstruction: { parts: [{ text: getSystemPrompt() }] },
-            contents: history
-          })
-        });
-
-        const data = await res.json();
-
-        if (!res.ok) {
-          throw new Error(data?.error?.message || data?.error || `خطأ من الخادم (${res.status})`);
-        }
-
-        const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || 'ما وصلني حتى جواب، عاود جرب.';
-        loadingMsg.textContent = reply;
-        history.push({ role: 'model', parts: [{ text: reply }] });
-      } catch (err) {
-        loadingMsg.className = 'msg error';
-        loadingMsg.textContent = `وقع مشكل: ${err.message}. تأكد من الاتصال بالإنترنت وحاول مرة أخرى.`;
-        history.pop();
-      } finally {
-        isWaiting = false;
-        setTimeout(() => { sendBtn.disabled = false; }, 2000);
-      }
+    function initGreeting() {
+      messagesEl.innerHTML = '';
+      history = [];
+      addBubble('مرحباً بك! أنا **UMARUX AI**. قول ليا المستوى والمادة والدرس اللي وحلتي فيه باش نبسطوه دقة دقة.', 'bot');
     }
 
-    window.quickStart = (txt) => {
-      userInput.value = txt;
-      sendMessage(txt);
-    };
-
-    chatForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      sendMessage(userInput.value);
-    });
-
-    userInput.addEventListener('input', () => {
-      userInput.style.height = 'auto';
-      userInput.style.height = Math.min(userInput.scrollHeight, 110) + 'px';
-    });
-
-    document.querySelectorAll('.lang-btn').forEach((btn) => {
+    langBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('.lang-btn').forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        currentLang = btn.dataset.lang;
+        lang = btn.dataset.lang;
+        langBtns.forEach((b) => b.classList.toggle('active', b === btn));
       });
     });
 
-    document.getElementById('resetBtn').addEventListener('click', () => {
-      history = [];
-      chatContainer.innerHTML = '';
-      if (welcomeCard) {
-        welcomeCard.style.display = 'block';
-        chatContainer.appendChild(welcomeCard);
+    resetBtn.addEventListener('click', initGreeting);
+
+    shareBtn.addEventListener('click', async () => {
+      const url = 'https://umarux-ai.netlify.app';
+      if (navigator.share) {
+        try { await navigator.share({ title: 'UMARUX AI', url }); } catch (_) {}
+      } else if (navigator.clipboard) {
+        await navigator.clipboard.writeText(url);
+        addBubble('تم نسخ رابط التطبيق.', 'bot');
       }
     });
 
-    shareBtn.addEventListener('click', async () => {
-      const shareData = {
-        title: 'UMARUX AI',
-        text: 'جرب UMARUX AI — مساعدك التعليمي المغربي: نفهمك قبل ما نجاوبك.',
-        url: window.location.href
+    inputEl.addEventListener('input', () => {
+      inputEl.style.height = 'auto';
+      inputEl.style.height = Math.min(inputEl.scrollHeight, 130) + 'px';
+    });
+
+    async function sendToFunction(payload) {
+      const endpoints = ['/.netlify/functions/chat', '/api/chat'];
+      let lastRes = null;
+
+      for (const ep of endpoints) {
+        const res = await fetch(ep, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        lastRes = res;
+        if (res.status !== 404) return res;
+      }
+      return lastRes;
+    }
+
+    formEl.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const text = inputEl.value.trim();
+      if (!text) return;
+
+      addBubble(text, 'user');
+      inputEl.value = '';
+      inputEl.style.height = 'auto';
+      sendBtn.disabled = true;
+
+      const typingBubble = addBubble('جاري التفكير...', 'bot');
+
+      history.push({ role: 'user', parts: [{ text }] });
+
+      const payload = {
+        contents: history,
+        systemInstruction: {
+          parts: [{ text: langPrompts[lang] }]
+        }
       };
-      if (navigator.share) {
-        try { await navigator.share(shareData); } catch (e) {}
-      } else {
-        await navigator.clipboard.writeText(window.location.href);
-        shareBtn.textContent = 'تنسخ!';
-        setTimeout(() => (shareBtn.textContent = 'مشاركة'), 2000);
+
+      try {
+        const res = await sendToFunction(payload);
+        const data = await res.json().catch(() => ({}));
+
+        typingBubble.remove();
+
+        if (!res.ok) {
+          history.pop();
+          const msg =
+            res.status === 502 || res.status === 503 || res.status === 429
+              ? 'السيرفر عليه ضغط مؤقت دابا. تسنى ثواني وعاود صيفط السؤال.'
+              : (data.error || `وقع مشكل (${res.status}). حاول مرة أخرى.`);
+          addBubble(msg, 'error');
+          return;
+        }
+
+        const reply =
+          data?.candidates?.[0]?.content?.parts
+            ?.map((p) => p.text || '')
+            .join('')
+            .trim() || 'ما وصلنيش رد واضح، عاود صيفط السؤال.';
+
+        history.push({ role: 'model', parts: [{ text: reply }] });
+        addBubble(reply, 'bot');
+      } catch (_) {
+        typingBubble.remove();
+        history.pop();
+        addBubble('تعذر الاتصال بالخادم. تأكد من الإنترنت وحاول مرة أخرى.', 'error');
+      } finally {
+        sendBtn.disabled = false;
+        inputEl.focus();
       }
     });
+
+    initGreeting();
   </script>
 </body>
 </html>
