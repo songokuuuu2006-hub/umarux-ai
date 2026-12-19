@@ -21,6 +21,7 @@
     html, body {
       margin: 0; padding: 0; height: 100%;
       background: var(--bg); color: var(--text);
+      overscroll-behavior: none;
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
     }
     [class*="netlify-badge"], [id*="netlify-badge"], a[href*="netlify.com"] {
@@ -29,6 +30,7 @@
     .app {
       display: flex; flex-direction: column;
       height: 100dvh; max-width: 900px; margin: 0 auto;
+      overflow: hidden;
     }
     header {
       display: flex; align-items: center; justify-content: space-between;
@@ -61,10 +63,13 @@
     .messages {
       flex: 1; overflow-y: auto; padding: 16px;
       display: flex; flex-direction: column; gap: 12px;
+      overscroll-behavior-y: contain;
+      -webkit-overflow-scrolling: touch;
     }
     .msg {
       max-width: 88%; padding: 12px 14px; border-radius: 16px;
       line-height: 1.65; font-size: 0.96rem; word-wrap: break-word;
+      scroll-margin-top: 12px;
     }
     .msg.bot {
       align-self: flex-start; background: var(--bubble-bot);
@@ -139,133 +144,9 @@
     const shareBtn = document.getElementById('shareBtn');
     const langBtns = Array.from(document.querySelectorAll('.lang-btn'));
 
+    const STORAGE_KEY = 'umarux_chat_v1';
     let lang = 'darija';
     let history = [];
+    let log = [];
 
-    const langPrompts = {
-      darija: 'أجب بالدارجة المغربية المبسطة والواضحة للتلاميذ.',
-      ar: 'أجب بالعربية الفصحى المبسطة والواضحة للتلاميذ.',
-      fr: 'Réponds en français simple et clair pour des élèves.'
-    };
-
-    function escapeHtml(str) {
-      return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-    }
-
-    function formatMarkdown(text) {
-      return escapeHtml(text)
-        .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-        .replace(/\*(.+?)\*/g, '<em>$1</em>')
-        .replace(/\n/g, '<br>');
-    }
-
-    function addBubble(text, role = 'bot') {
-      const div = document.createElement('div');
-      div.className = `msg ${role}`;
-      div.innerHTML = role === 'bot' ? formatMarkdown(text) : escapeHtml(text).replace(/\n/g, '<br>');
-      messagesEl.appendChild(div);
-      messagesEl.scrollTop = messagesEl.scrollHeight;
-      return div;
-    }
-
-    function initGreeting() {
-      messagesEl.innerHTML = '';
-      history = [];
-      addBubble('مرحباً بك! أنا **UMARUX AI**. قول ليا المستوى والمادة والدرس اللي وحلتي فيه باش نبسطوه دقة دقة.', 'bot');
-    }
-
-    langBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        lang = btn.dataset.lang;
-        langBtns.forEach((b) => b.classList.toggle('active', b === btn));
-      });
-    });
-
-    resetBtn.addEventListener('click', initGreeting);
-
-    shareBtn.addEventListener('click', async () => {
-      const url = 'https://umarux-ai.netlify.app';
-      if (navigator.share) {
-        try { await navigator.share({ title: 'UMARUX AI', url }); } catch (_) {}
-      } else if (navigator.clipboard) {
-        await navigator.clipboard.writeText(url);
-        addBubble('تم نسخ رابط التطبيق.', 'bot');
-      }
-    });
-
-    inputEl.addEventListener('input', () => {
-      inputEl.style.height = 'auto';
-      inputEl.style.height = Math.min(inputEl.scrollHeight, 130) + 'px';
-    });
-
-    async function sendToFunction(payload) {
-      const endpoints = ['/.netlify/functions/chat', '/api/chat'];
-      let lastRes = null;
-      for (const ep of endpoints) {
-        const res = await fetch(ep, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-        lastRes = res;
-        if (res.status !== 404) return res;
-      }
-      return lastRes;
-    }
-
-    formEl.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const text = inputEl.value.trim();
-      if (!text) return;
-
-      addBubble(text, 'user');
-      inputEl.value = '';
-      inputEl.style.height = 'auto';
-      sendBtn.disabled = true;
-
-      const typingBubble = addBubble('جاري التفكير...', 'bot');
-      history.push({ role: 'user', parts: [{ text }] });
-
-      const payload = {
-        contents: history,
-        systemInstruction: { parts: [{ text: langPrompts[lang] }] }
-      };
-
-      try {
-        const res = await sendToFunction(payload);
-        const data = await res.json().catch(() => ({}));
-        typingBubble.remove();
-
-        if (!res.ok) {
-          history.pop();
-          const base =
-            res.status === 502 || res.status === 503 || res.status === 429 || res.status === 504
-              ? 'السيرفر عليه ضغط مؤقت دابا. تسنى ثواني وعاود صيفط السؤال.'
-              : `وقع مشكل (${res.status}). حاول مرة أخرى.`;
-          const msg = data.error ? `${base}\n\n${data.error}` : base;
-          addBubble(msg, 'error');
-          return;
-        }
-
-        const reply =
-          data?.candidates?.[0]?.content?.parts
-            ?.map((p) => p.text || '')
-            .join('')
-            .trim() || 'ما وصلنيش رد واضح، عاود صيفط السؤال.';
-
-        history.push({ role: 'model', parts: [{ text: reply }] });
-        addBubble(reply, 'bot');
-      } catch (_) {
-        typingBubble.remove();
-        history.pop();
-        addBubble('تعذر الاتصال بالخادم. تأكد من الإنترنت وحاول مرة أخرى.', 'error');
-      } finally {
-        sendBtn.disabled = false;
-        inputEl.focus();
-      }
-    });
-
-    initGreeting();
-  </script>
-</body>
-</html>
+    const langPrompts
