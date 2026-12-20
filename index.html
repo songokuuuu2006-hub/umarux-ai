@@ -3,133 +3,358 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a2a1d" />
   <title>UMARUX AI — نفهمك قبل ما نجاوبك</title>
   <style>
     :root {
-      --bg: #072219;
-      --panel: #0d3124;
-      --bubble-bot: #113d2d;
-      --bubble-user: #16a34a;
-      --border: rgba(255, 255, 255, 0.12);
+      --bg: #061a12;
+      --panel: #0c2e21;
+      --card: #0f3526;
+      --card2: #134633;
+      --border: rgba(255, 255, 255, 0.10);
       --text: #f3faf6;
-      --muted: #b7d4c4;
+      --muted: #9fc2b0;
       --accent: #22c55e;
+      --user1: #1db954;
+      --user2: #15803d;
+      --gold: #f5c451;
       --err-bg: #3b1418;
       --err-border: #ef4444;
     }
-    * { box-sizing: border-box; }
-    html {
-      margin: 0; padding: 0;
-      background: var(--bg);
-      overscroll-behavior: none;
-    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { margin: 0; padding: 0; background: var(--bg); overscroll-behavior: none; }
     body {
       margin: 0; padding: 0;
-      /* 2px زايدين باش الصفحة تقدر تنزل شوية وتمنع ريفريش التطبيق */
       height: calc(100dvh + 2px);
-      background: var(--bg); color: var(--text);
+      color: var(--text);
       overscroll-behavior: none;
       overflow-x: hidden;
+      background:
+        radial-gradient(900px 500px at 90% -5%, #0f4d35 0%, transparent 60%),
+        radial-gradient(700px 400px at -10% 110%, #0b3a28 0%, transparent 55%),
+        var(--bg);
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
     }
+    button { font-family: inherit; }
     [class*="netlify-badge"], [id*="netlify-badge"], a[href*="netlify.com"] {
       display: none !important; visibility: hidden !important;
     }
+
     .app {
       display: flex; flex-direction: column;
-      height: 100dvh; max-width: 900px; margin: 0 auto;
+      height: 100dvh; max-width: 820px; margin: 0 auto;
     }
+
+    /* ===== الهيدر ===== */
     header {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 12px; padding: 12px 16px;
-      background: var(--panel); border-bottom: 1px solid var(--border);
-    }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .brand-title { font-weight: 800; font-size: 1.05rem; letter-spacing: 0.4px; }
-    .brand-sub { font-size: 0.8rem; color: var(--muted); }
-    .actions { display: flex; gap: 8px; }
-    button.btn {
-      background: #134633; color: var(--text);
-      border: 1px solid var(--border); border-radius: 10px;
-      padding: 8px 12px; font-size: 0.85rem; cursor: pointer;
-    }
-    .langs {
-      display: flex; justify-content: center; gap: 8px;
-      padding: 10px 12px; background: rgba(0, 0, 0, 0.15);
+      display: flex; align-items: center; gap: 8px;
+      padding: 10px 12px;
+      background: rgba(10, 42, 29, 0.85);
+      -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
+    .icon-btn {
+      width: 42px; height: 42px; border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      display: grid; place-items: center;
+      cursor: pointer; flex-shrink: 0;
+      transition: transform .15s, background .15s;
+    }
+    .icon-btn:active { transform: scale(.93); background: rgba(255, 255, 255, 0.12); }
+    .icon-btn svg { width: 22px; height: 22px; }
+    .icon-btn.accent {
+      background: linear-gradient(135deg, var(--user1), var(--user2));
+      border-color: transparent;
+      box-shadow: 0 4px 14px rgba(34, 197, 94, 0.35);
+    }
+    .brand { flex: 1; min-width: 0; padding: 0 4px; }
+    .brand-title {
+      font-weight: 800; font-size: 1.08rem; letter-spacing: .5px;
+      background: linear-gradient(90deg, #ffffff, #b9f5d0);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .brand-sub {
+      font-size: .78rem; color: var(--muted);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+
+    /* ===== اللغات ===== */
+    .langs { display: flex; justify-content: center; padding: 10px 12px 6px; }
+    .seg {
+      display: flex; gap: 4px; padding: 4px;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+    }
     .lang-btn {
-      background: transparent; color: var(--muted);
-      border: 1px solid var(--border); border-radius: 999px;
-      padding: 6px 14px; font-size: 0.88rem; cursor: pointer;
+      border: 0; background: transparent; color: var(--muted);
+      padding: 7px 16px; border-radius: 999px;
+      font-size: .88rem; cursor: pointer; transition: .2s;
     }
     .lang-btn.active {
-      background: var(--bubble-user); color: #fff;
-      border-color: transparent; font-weight: 700;
+      background: linear-gradient(135deg, var(--user1), var(--user2));
+      color: #fff; font-weight: 700;
+      box-shadow: 0 4px 14px rgba(34, 197, 94, 0.35);
     }
+
+    /* ===== الرسائل ===== */
     .messages {
-      flex: 1; min-height: 0; overflow-y: auto; padding: 16px;
-      display: flex; flex-direction: column; gap: 12px;
+      flex: 1; min-height: 0; overflow-y: auto;
+      position: relative;
+      padding: 12px 14px 18px;
+      display: flex; flex-direction: column; gap: 14px;
       overscroll-behavior-y: contain;
       -webkit-overflow-scrolling: touch;
     }
+    .row { display: flex; gap: 8px; align-items: flex-start; animation: pop .25s ease both; }
+    .row.user { justify-content: flex-end; }
+    @keyframes pop { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+    .av {
+      width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0;
+      display: grid; place-items: center; font-size: 1.05rem;
+      background: linear-gradient(135deg, #14532d, #0d3124);
+      border: 1.5px solid var(--gold);
+      box-shadow: 0 2px 10px rgba(245, 196, 81, 0.25);
+    }
     .msg {
-      max-width: 88%; padding: 12px 14px; border-radius: 16px;
-      line-height: 1.65; font-size: 0.96rem; word-wrap: break-word;
-      flex-shrink: 0;
+      max-width: 86%; padding: 11px 14px; border-radius: 18px;
+      line-height: 1.7; font-size: .96rem; word-wrap: break-word; overflow-wrap: anywhere;
     }
     .msg.bot {
-      align-self: flex-start; background: var(--bubble-bot);
+      background: linear-gradient(160deg, var(--card), #0d2f22);
       border: 1px solid var(--border);
+      border-top-right-radius: 6px;
     }
-    .msg.user { align-self: flex-end; background: var(--bubble-user); color: #fff; }
-    .msg.error {
-      align-self: center; background: var(--err-bg);
-      border: 1px solid var(--err-border); color: #ffd6d6;
-      text-align: center; max-width: 95%;
+    .msg.user {
+      background: linear-gradient(135deg, var(--user1), var(--user2));
+      color: #fff; border-top-left-radius: 6px;
+      box-shadow: 0 6px 18px rgba(21, 128, 61, 0.35);
+      white-space: pre-wrap;
     }
+    .md p { margin: 0; }
+    .md .sp { height: 8px; }
+    .md h4 { margin: 8px 0 2px; font-size: 1.02rem; color: var(--gold); }
+    .md ul, .md ol { margin: 4px 0; padding-inline-start: 22px; }
+    .md li { margin: 2px 0; }
+    .md strong { color: #fff; }
+    .md code {
+      background: rgba(0, 0, 0, 0.35); padding: 1px 6px; border-radius: 6px;
+      font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .88em; direction: ltr; unicode-bidi: embed;
+    }
+    .md pre {
+      background: rgba(0, 0, 0, 0.4); border: 1px solid var(--border);
+      border-radius: 12px; padding: 10px 12px; margin: 6px 0;
+      overflow-x: auto; direction: ltr; text-align: left;
+    }
+    .md pre code { background: transparent; padding: 0; }
+    .meta { display: flex; justify-content: flex-end; margin-top: 6px; }
+    .copy-btn {
+      border: 1px solid var(--border); background: rgba(255, 255, 255, 0.05);
+      color: var(--muted); border-radius: 999px; padding: 3px 12px;
+      font-size: .75rem; cursor: pointer;
+    }
+    .copy-btn:active { background: rgba(255, 255, 255, 0.14); }
+
+    .err {
+      align-self: center; max-width: 95%; text-align: center;
+      background: var(--err-bg); border: 1px solid var(--err-border);
+      color: #ffd6d6; border-radius: 16px; padding: 12px 14px; line-height: 1.6;
+      font-size: .92rem; animation: pop .25s ease both;
+    }
+    .err small { display: block; margin-top: 6px; opacity: .75; direction: ltr; word-break: break-word; }
+
+    .typing { display: inline-flex; gap: 5px; padding: 6px 2px; }
+    .typing i {
+      width: 8px; height: 8px; border-radius: 50%; background: var(--accent);
+      animation: bounce 1.2s infinite ease-in-out;
+    }
+    .typing i:nth-child(2) { animation-delay: .15s; }
+    .typing i:nth-child(3) { animation-delay: .3s; }
+    @keyframes bounce { 0%, 80%, 100% { transform: scale(.55); opacity: .4; } 40% { transform: scale(1); opacity: 1; } }
+
+    /* ===== الصفحة الفارغة ===== */
+    .empty { margin: auto; text-align: center; padding: 10px 6px; animation: pop .3s ease both; width: 100%; }
+    .hero {
+      width: 84px; height: 84px; margin: 0 auto 14px; border-radius: 26px;
+      display: grid; place-items: center; font-size: 2.4rem;
+      background: linear-gradient(135deg, #16a34a, #0d3124);
+      border: 2px solid var(--gold);
+      box-shadow: 0 10px 30px rgba(34, 197, 94, 0.3);
+    }
+    .empty h2 { margin: 0 0 6px; font-size: 1.3rem; }
+    .empty p { margin: 0 auto 18px; color: var(--muted); max-width: 320px; line-height: 1.7; font-size: .92rem; }
+    .chips { display: flex; flex-direction: column; gap: 8px; max-width: 420px; margin: 0 auto; }
+    .chip {
+      text-align: start; border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.05); color: var(--text);
+      border-radius: 14px; padding: 12px 14px; font-size: .92rem; cursor: pointer;
+      display: flex; align-items: center; gap: 10px; transition: background .15s, transform .15s;
+    }
+    .chip:active { transform: scale(.98); background: rgba(34, 197, 94, 0.18); }
+    .chip span.e { font-size: 1.2rem; }
+
+    /* ===== الكتابة ===== */
     .composer-wrap {
-      background: var(--panel); border-top: 1px solid var(--border);
+      background: rgba(10, 42, 29, 0.85);
+      -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
       padding: 10px 12px calc(76px + env(safe-area-inset-bottom));
     }
     .composer {
       display: flex; align-items: flex-end; gap: 8px;
-      background: var(--bg); border: 1px solid var(--border);
-      border-radius: 16px; padding: 8px 10px;
+      background: rgba(0, 0, 0, 0.3); border: 1px solid var(--border);
+      border-radius: 20px; padding: 6px 8px 6px 6px;
+      transition: border-color .2s, box-shadow .2s;
     }
+    .composer:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.18); }
     textarea {
-      flex: 1; resize: none; border: 0; outline: 0;
-      background: transparent; color: var(--text);
-      font-family: inherit; font-size: 0.98rem; line-height: 1.45;
-      max-height: 130px; min-height: 40px;
+      flex: 1; resize: none; border: 0; outline: 0; background: transparent;
+      color: var(--text); font-family: inherit; font-size: .98rem; line-height: 1.5;
+      max-height: 130px; min-height: 40px; padding: 8px 10px;
     }
+    textarea::placeholder { color: rgba(183, 212, 196, 0.55); }
     .send-btn {
-      width: 42px; height: 42px; border-radius: 12px; border: 0;
-      background: var(--accent); color: #052014;
-      font-weight: 800; font-size: 1.1rem; cursor: pointer; flex-shrink: 0;
+      width: 44px; height: 44px; border-radius: 14px; border: 0; flex-shrink: 0;
+      background: linear-gradient(135deg, #22c55e, #16a34a); color: #052014;
+      display: grid; place-items: center; cursor: pointer;
+      box-shadow: 0 4px 14px rgba(34, 197, 94, 0.4);
+      transition: transform .15s, opacity .15s;
     }
-    .send-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .send-btn svg { width: 22px; height: 22px; transform: scaleX(-1); }
+    .send-btn:active { transform: scale(.92); }
+    .send-btn:disabled { opacity: .45; cursor: not-allowed; box-shadow: none; }
+
+    /* ===== لائحة المحادثات ===== */
+    .overlay {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.55);
+      opacity: 0; visibility: hidden; transition: opacity .25s, visibility .25s; z-index: 40;
+    }
+    .overlay.show { opacity: 1; visibility: visible; }
+    .drawer {
+      position: fixed; top: 0; bottom: 0; right: 0;
+      width: min(86vw, 350px);
+      background: linear-gradient(180deg, #0c2e21, #07201a);
+      border-left: 1px solid var(--border);
+      transform: translateX(100%); visibility: hidden;
+      transition: transform .28s ease, visibility .28s;
+      z-index: 50; display: flex; flex-direction: column;
+      padding-top: env(safe-area-inset-top);
+    }
+    .drawer.open { transform: none; visibility: visible; }
+    .drawer-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 14px 8px; }
+    .drawer-head h3 { margin: 0; font-size: 1.1rem; }
+    .new-btn {
+      margin: 6px 14px 10px; border: 0; border-radius: 14px; padding: 13px;
+      background: linear-gradient(135deg, var(--user1), var(--user2)); color: #fff;
+      font-size: .98rem; font-weight: 700; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      box-shadow: 0 6px 18px rgba(21, 128, 61, 0.4);
+    }
+    .new-btn svg { width: 20px; height: 20px; }
+    .chat-list {
+      flex: 1; min-height: 0; overflow-y: auto; padding: 4px 10px 10px;
+      display: flex; flex-direction: column; gap: 6px;
+      overscroll-behavior-y: contain;
+    }
+    .chat-item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px; border-radius: 14px; cursor: pointer;
+      border: 1px solid transparent; background: rgba(255, 255, 255, 0.03);
+      transition: background .15s;
+    }
+    .chat-item:active { background: rgba(255, 255, 255, 0.09); }
+    .chat-item.active { background: rgba(34, 197, 94, 0.14); border-color: rgba(34, 197, 94, 0.45); }
+    .ci-ic {
+      width: 40px; height: 40px; border-radius: 12px; flex-shrink: 0;
+      display: grid; place-items: center; font-size: 1.25rem;
+      background: rgba(255, 255, 255, 0.07); position: relative;
+    }
+    .ci-ic .dot {
+      position: absolute; top: -3px; left: -3px; width: 12px; height: 12px;
+      border-radius: 50%; background: var(--gold); border: 2px solid #0c2e21;
+    }
+    .ci-body { flex: 1; min-width: 0; }
+    .ci-title { font-weight: 700; font-size: .93rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ci-prev { font-size: .78rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+    .ci-side { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex-shrink: 0; }
+    .ci-time { font-size: .7rem; color: var(--muted); }
+    .ci-actions { display: flex; gap: 4px; }
+    .mini {
+      width: 28px; height: 28px; border-radius: 8px; border: 0; cursor: pointer;
+      background: rgba(255, 255, 255, 0.07); color: var(--muted);
+      display: grid; place-items: center;
+    }
+    .mini:active { background: rgba(255, 255, 255, 0.2); }
+    .mini svg { width: 15px; height: 15px; }
+    .mini.del { color: #ff9b9b; }
+    .drawer-foot {
+      padding: 10px 14px calc(14px + env(safe-area-inset-bottom));
+      font-size: .74rem; color: var(--muted); text-align: center;
+      border-top: 1px solid var(--border);
+    }
+    .list-empty { text-align: center; color: var(--muted); padding: 24px 10px; font-size: .9rem; }
+
+    /* ===== نافذة التأكيد ===== */
+    .modal-back {
+      position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, 0.6);
+      display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .modal-back.open { display: flex; }
+    .modal {
+      width: min(100%, 360px); background: #0d3124; border: 1px solid var(--border);
+      border-radius: 20px; padding: 18px; animation: pop .2s ease both;
+    }
+    .modal h4 { margin: 0 0 8px; font-size: 1.05rem; }
+    .modal p { margin: 0 0 12px; color: var(--muted); line-height: 1.6; font-size: .92rem; }
+    .modal input {
+      width: 100%; margin-bottom: 14px; padding: 12px; border-radius: 12px;
+      border: 1px solid var(--border); background: rgba(0, 0, 0, 0.3); color: var(--text);
+      font-family: inherit; font-size: 1rem; outline: 0;
+    }
+    .modal input:focus { border-color: var(--accent); }
+    .modal-actions { display: flex; gap: 8px; }
+    .mbtn { flex: 1; border: 0; border-radius: 12px; padding: 12px; font-size: .95rem; font-weight: 700; cursor: pointer; }
+    .mbtn.ghost { background: rgba(255, 255, 255, 0.08); color: var(--text); }
+    .mbtn.primary { background: linear-gradient(135deg, var(--user1), var(--user2)); color: #fff; }
+    .mbtn.danger { background: #dc2626; color: #fff; }
+
+    .toast {
+      position: fixed; left: 50%; bottom: calc(140px + env(safe-area-inset-bottom));
+      transform: translate(-50%, 20px); opacity: 0; pointer-events: none;
+      background: #0f3526; border: 1px solid var(--accent); color: var(--text);
+      padding: 10px 18px; border-radius: 999px; font-size: .88rem; z-index: 70;
+      transition: .25s; max-width: 90vw; text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
   </style>
 </head>
 <body>
   <div class="app">
     <header>
+      <button class="icon-btn" id="menuBtn" type="button" aria-label="المحادثات">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+      </button>
       <div class="brand">
-        <div>
-          <div class="brand-title">UMARUX AI</div>
-          <div class="brand-sub">نفهمك قبل ما نجاوبك.</div>
-        </div>
+        <div class="brand-title">UMARUX AI</div>
+        <div class="brand-sub" id="brandSub">نفهمك قبل ما نجاوبك.</div>
       </div>
-      <div class="actions">
-        <button class="btn" id="resetBtn" type="button">جديد</button>
-        <button class="btn" id="shareBtn" type="button">مشاركة</button>
-      </div>
+      <button class="icon-btn accent" id="newBtn" type="button" aria-label="محادثة جديدة">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+      <button class="icon-btn" id="shareBtn" type="button" aria-label="مشاركة">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/></svg>
+      </button>
     </header>
 
-    <div class="langs" role="tablist">
-      <button class="lang-btn active" data-lang="darija" type="button">الدارجة</button>
-      <button class="lang-btn" data-lang="ar" type="button">العربية</button>
-      <button class="lang-btn" data-lang="fr" type="button">Français</button>
+    <div class="langs">
+      <div class="seg" role="tablist">
+        <button class="lang-btn active" data-lang="darija" type="button">الدارجة</button>
+        <button class="lang-btn" data-lang="ar" type="button">العربية</button>
+        <button class="lang-btn" data-lang="fr" type="button">Français</button>
+      </div>
     </div>
 
     <main class="messages" id="messages"></main>
@@ -137,233 +362,729 @@
     <div class="composer-wrap">
       <form class="composer" id="chatForm">
         <textarea id="promptInput" rows="1" placeholder="اكتب سؤالك أو الدرس اللي ما فاهمش..." required></textarea>
-        <button class="send-btn" id="sendBtn" type="submit" aria-label="إرسال">➤</button>
+        <button class="send-btn" id="sendBtn" type="submit" aria-label="إرسال">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.4 20.4l17.5-7.6a1 1 0 000-1.8L3.4 3.4a.8.8 0 00-1.1.9l1.6 6.3 9.6 1.4-9.6 1.4-1.6 6.3a.8.8 0 001.1.9z"/></svg>
+        </button>
       </form>
     </div>
   </div>
 
+  <div class="overlay" id="overlay"></div>
+  <aside class="drawer" id="drawer" aria-label="المحادثات">
+    <div class="drawer-head">
+      <h3>محادثاتي</h3>
+      <button class="icon-btn" id="closeDrawer" type="button" aria-label="إغلاق">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <button class="new-btn" id="newBtn2" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+      محادثة جديدة
+    </button>
+    <div class="chat-list" id="chatList"></div>
+    <div class="drawer-foot">المحادثات محفوظة فـ هاتفك</div>
+  </aside>
+
+  <div class="modal-back" id="modal">
+    <div class="modal">
+      <h4 id="mTitle"></h4>
+      <p id="mMsg"></p>
+      <input id="mInput" type="text" maxlength="60" />
+      <div class="modal-actions">
+        <button class="mbtn ghost" id="mCancel" type="button">إلغاء</button>
+        <button class="mbtn primary" id="mOk" type="button">تأكيد</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
   <script>
-    const messagesEl = document.getElementById('messages');
-    const formEl = document.getElementById('chatForm');
-    const inputEl = document.getElementById('promptInput');
-    const sendBtn = document.getElementById('sendBtn');
-    const resetBtn = document.getElementById('resetBtn');
-    const shareBtn = document.getElementById('shareBtn');
-    const langBtns = Array.from(document.querySelectorAll('.lang-btn'));
+    (() => {
+      const $ = (id) => document.getElementById(id);
+      const messagesEl = $('messages');
+      const listEl = $('chatList');
+      const inputEl = $('promptInput');
+      const sendBtn = $('sendBtn');
+      const formEl = $('chatForm');
+      const drawerEl = $('drawer');
+      const overlayEl = $('overlay');
+      const brandSub = $('brandSub');
+      const toastEl = $('toast');
+      const langBtns = Array.from(document.querySelectorAll('.lang-btn'));
 
-    const STORAGE_KEY = 'umarux_chat_v1';
-    let lang = 'darija';
-    let history = [];
-    let log = [];
+      const KEY = 'umarux_chats_v2';
+      const OLD_KEY = 'umarux_chat_v1';
+      const DEFAULT_SUB = 'نفهمك قبل ما نجاوبك.';
 
-    const langPrompts = {
-      darija: 'أجب بالدارجة المغربية المبسطة والواضحة للتلاميذ.',
-      ar: 'أجب بالعربية الفصحى المبسطة والواضحة للتلاميذ.',
-      fr: 'Réponds en français simple et clair pour des élèves.'
-    };
+      const langPrompts = {
+        darija: 'أجب بالدارجة المغربية المبسطة والواضحة للتلاميذ.',
+        ar: 'أجب بالعربية الفصحى المبسطة والواضحة للتلاميذ.',
+        fr: 'Réponds en français simple et clair pour des élèves.'
+      };
 
-    // ===== منع ريفريش التطبيق =====
-    // كنخلي الصفحة منزلة بـ 1px: التطبيق كيعتابر بلي ماشي فـ الأعلى
-    function keepOffTop() {
-      if (window.scrollY < 1) window.scrollTo(0, 1);
-    }
-    window.addEventListener('load', () => { keepOffTop(); setTimeout(keepOffTop, 300); });
-    window.addEventListener('scroll', keepOffTop, { passive: true });
-    window.addEventListener('resize', keepOffTop);
-    document.addEventListener('visibilitychange', keepOffTop);
-    document.addEventListener('touchstart', keepOffTop, { passive: true });
+      const SUGGESTIONS = [
+        { e: '⚛️', t: 'شرح ليا قانون نيوتن الثاني بمثال بسيط' },
+        { e: '➗', t: 'كيفاش نحل معادلة من الدرجة الثانية؟' },
+        { e: '🧠', t: 'شنو هي الجدلية فـ الفلسفة؟' },
+        { e: '📝', t: 'عاوني نحفظ الدرس ونراجع للامتحان' }
+      ];
 
-    let touchStartY = 0;
-    document.addEventListener('touchstart', (e) => {
-      touchStartY = e.touches[0].clientY;
-    }, { passive: true });
+      let state = { chats: [], activeId: null, lang: 'darija' };
+      let busy = false;
+      let pendingId = null;
+      let typingEl = null;
 
-    document.addEventListener('touchmove', (e) => {
-      const dy = e.touches[0].clientY - touchStartY;
-      if (messagesEl.contains(e.target)) {
-        const atTop = messagesEl.scrollTop <= 0;
-        const atBottom = messagesEl.scrollTop + messagesEl.clientHeight >= messagesEl.scrollHeight - 1;
-        // وصلنا لأول المحادثة وباقي كنسحبو لتحت: ما نخليوش الصفحة تتحرك
-        if ((atTop && dy > 0) || (atBottom && dy < 0)) e.preventDefault();
-      } else if (e.target !== inputEl) {
-        e.preventDefault();
+      /* ================= أدوات ================= */
+      const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+
+      function newChatObj() {
+        return { id: uid(), title: '', messages: [], updated: Date.now(), unread: false };
       }
-    }, { passive: false });
 
-    function saveChat() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify({ log, history, lang }));
-      } catch (_) {}
-    }
-
-    function loadChat() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return false;
-        const data = JSON.parse(raw);
-        if (!Array.isArray(data.log) || !Array.isArray(data.history)) return false;
-        log = data.log;
-        history = data.history;
-        if (langPrompts[data.lang]) lang = data.lang;
-        return true;
-      } catch (_) {
-        return false;
+      function makeTitle(text) {
+        const t = (text || '').replace(/\s+/g, ' ').trim();
+        return t.length > 32 ? t.slice(0, 32) + '…' : t;
       }
-    }
 
-    function escapeHtml(str) {
-      return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-    }
+      function getChat(id) { return state.chats.find((c) => c.id === id); }
+      function activeChat() { return getChat(state.activeId); }
+      function sortedChats() { return state.chats.slice().sort((a, b) => b.updated - a.updated); }
 
-    function formatMarkdown(text) {
-      return escapeHtml(text)
-        .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-        .replace(/\*(.+?)\*/g, '<em>$1</em>')
-        .replace(/\n/g, '<br>');
-    }
-
-    function scrollToBottom() {
-      messagesEl.scrollTop = messagesEl.scrollHeight;
-    }
-
-    function addBubble(text, role = 'bot', persist = false) {
-      const div = document.createElement('div');
-      div.className = `msg ${role}`;
-      div.innerHTML = role === 'bot' ? formatMarkdown(text) : escapeHtml(text).replace(/\n/g, '<br>');
-      messagesEl.appendChild(div);
-      scrollToBottom();
-      if (persist) {
-        log.push({ role, text });
-        saveChat();
+      function save() {
+        try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (_) {}
       }
-      return div;
-    }
 
-    function showGreeting() {
-      addBubble('مرحباً بك! أنا **UMARUX AI**. قول ليا المستوى والمادة والدرس اللي وحلتي فيه باش نبسطوه دقة دقة.', 'bot');
-    }
-
-    function setActiveLang() {
-      langBtns.forEach((b) => b.classList.toggle('active', b.dataset.lang === lang));
-    }
-
-    function newChat() {
-      messagesEl.innerHTML = '';
-      history = [];
-      log = [];
-      try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
-      showGreeting();
-    }
-
-    function restoreOrStart() {
-      messagesEl.innerHTML = '';
-      showGreeting();
-      if (loadChat()) {
-        log.forEach((m) => addBubble(m.text, m.role));
-        setActiveLang();
+      function load() {
+        try {
+          const raw = localStorage.getItem(KEY);
+          if (raw) {
+            const d = JSON.parse(raw);
+            if (d && Array.isArray(d.chats)) {
+              state.chats = d.chats.filter((c) => c && Array.isArray(c.messages));
+              state.activeId = d.activeId;
+              if (langPrompts[d.lang]) state.lang = d.lang;
+              return;
+            }
+          }
+        } catch (_) {}
+        // ترحيل المحادثة القديمة
+        try {
+          const raw = localStorage.getItem(OLD_KEY);
+          if (raw) {
+            const d = JSON.parse(raw);
+            if (Array.isArray(d.log) && d.log.length) {
+              const c = newChatObj();
+              c.messages = d.log
+                .filter((m) => m && (m.role === 'user' || m.role === 'bot') && m.text)
+                .map((m) => ({ role: m.role, text: m.text }));
+              const firstUser = c.messages.find((m) => m.role === 'user');
+              c.title = makeTitle(firstUser ? firstUser.text : '');
+              state.chats.push(c);
+              state.activeId = c.id;
+              if (langPrompts[d.lang]) state.lang = d.lang;
+            }
+          }
+        } catch (_) {}
       }
-      scrollToBottom();
-    }
 
-    langBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        lang = btn.dataset.lang;
-        setActiveLang();
-        saveChat();
-      });
-    });
-
-    resetBtn.addEventListener('click', newChat);
-
-    shareBtn.addEventListener('click', async () => {
-      const url = 'https://umarux-ai.netlify.app';
-      if (navigator.share) {
-        try { await navigator.share({ title: 'UMARUX AI', url }); } catch (_) {}
-      } else if (navigator.clipboard) {
-        await navigator.clipboard.writeText(url);
-        addBubble('تم نسخ رابط التطبيق.', 'bot');
+      function escapeHtml(s) {
+        return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
       }
-    });
 
-    inputEl.addEventListener('input', () => {
-      inputEl.style.height = 'auto';
-      inputEl.style.height = Math.min(inputEl.scrollHeight, 130) + 'px';
-    });
-
-    async function sendToFunction(payload) {
-      const endpoints = ['/.netlify/functions/chat', '/api/chat'];
-      let lastRes = null;
-      for (const ep of endpoints) {
-        const res = await fetch(ep, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
+      function md(text) {
+        const blocks = [];
+        let t = text.replace(/```(\w*)\n?([\s\S]*?)```/g, (m, l, c) => {
+          blocks.push(c.replace(/\n$/, ''));
+          return '\u0000B' + (blocks.length - 1) + '\u0000';
         });
-        lastRes = res;
-        if (res.status !== 404) return res;
+        t = escapeHtml(t);
+        t = t.replace(/`([^`\n]+)`/g, '<code>$1</code>');
+        t = t.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+        t = t.replace(/(^|[^*])\*(?!\s)([^*\n]+?)\*(?!\*)/g, '$1<em>$2</em>');
+        const lines = t.split('\n');
+        let out = '';
+        let list = null;
+        const close = () => { if (list) { out += '</' + list + '>'; list = null; } };
+        for (const line of lines) {
+          let m;
+          if ((m = line.match(/^\s*#{1,4}\s+(.*)$/))) {
+            close(); out += '<h4>' + m[1] + '</h4>';
+          } else if ((m = line.match(/^\s*[-*•]\s+(.*)$/))) {
+            if (list !== 'ul') { close(); out += '<ul>'; list = 'ul'; }
+            out += '<li>' + m[1] + '</li>';
+          } else if ((m = line.match(/^\s*(\d+)[.)]\s+(.*)$/))) {
+            if (list !== 'ol') { close(); out += '<ol>'; list = 'ol'; }
+            out += '<li>' + m[2] + '</li>';
+          } else if (line.trim() === '') {
+            close();
+            if (!out.endsWith('<div class="sp"></div>')) out += '<div class="sp"></div>';
+          } else {
+            close(); out += '<p>' + line + '</p>';
+          }
+        }
+        close();
+        out = out.replace(/<p>\u0000B(\d+)\u0000<\/p>/g, '\u0000B$1\u0000');
+        out = out.replace(/\u0000B(\d+)\u0000/g, (m, i) =>
+          '<pre><code>' + escapeHtml(blocks[Number(i)] || '') + '</code></pre>');
+        return out;
       }
-      return lastRes;
-    }
 
-    formEl.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const text = inputEl.value.trim();
-      if (!text) return;
+      function iconFor(text) {
+        const t = (text || '').toLowerCase();
+        const map = [
+          [/فيزي|physi|نيوتن|قوة|سرعة|كهرب|ضوء|طاقة/, '⚛️'],
+          [/رياض|math|معادل|دالة|مشتق|هندس|جبر|حساب|تكامل/, '➗'],
+          [/فلسف|philo|جدلي|سقراط|ديكارت|أخلاق/, '🧠'],
+          [/كيمي|chim|ذرة|تفاعل|حمض|مول/, '🧪'],
+          [/svt|بيولوج|خلية|نبات|جين|علوم الحياة|biolog/, '🌱'],
+          [/تاريخ|histoire|حرب|امبراطور|إمبراطور|history/, '📜'],
+          [/جغراف|géograph|geograph|خريطة|مناخ/, '🌍'],
+          [/français|francais|grammaire|conjug|فرنسي|انجليزي|إنجليزي|english|نحو|إعراب|لغة/, '🔤'],
+          [/برمج|code|python|html|javascript|css/, '💻'],
+          [/اسلام|إسلام|قرآن|فقه|حديث|تربية إسلامية/, '🕌']
+        ];
+        for (const [re, ic] of map) if (re.test(t)) return ic;
+        return '💬';
+      }
 
-      const userBubble = addBubble(text, 'user', true);
-      inputEl.value = '';
-      inputEl.style.height = 'auto';
-      sendBtn.disabled = true;
+      function fmtTime(ts) {
+        if (!ts) return '';
+        const d = new Date(ts);
+        const n = new Date();
+        const p = (x) => String(x).padStart(2, '0');
+        if (d.toDateString() === n.toDateString()) return p(d.getHours()) + ':' + p(d.getMinutes());
+        return p(d.getDate()) + '/' + p(d.getMonth() + 1);
+      }
 
-      const typingBubble = addBubble('جاري التفكير...', 'bot');
-      history.push({ role: 'user', parts: [{ text }] });
+      let toastTimer = null;
+      function toast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+      }
 
-      const payload = {
-        contents: history,
-        systemInstruction: { parts: [{ text: langPrompts[lang] }] }
-      };
+      async function copyText(t) {
+        try { await navigator.clipboard.writeText(t); return true; } catch (_) {}
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select();
+          const ok = document.execCommand('copy');
+          ta.remove();
+          return ok;
+        } catch (_) { return false; }
+      }
 
-      const rollback = () => {
-        history.pop();
-        log.pop();
-        saveChat();
-      };
+      /* ================= نافذة التأكيد ================= */
+      const modalEl = $('modal');
+      const mTitle = $('mTitle');
+      const mMsg = $('mMsg');
+      const mInput = $('mInput');
+      const mOk = $('mOk');
+      let modalConfirm = null;
 
-      try {
-        const res = await sendToFunction(payload);
-        const data = await res.json().catch(() => ({}));
-        typingBubble.remove();
+      function openDialog(o) {
+        mTitle.textContent = o.title;
+        mMsg.textContent = o.message || '';
+        mMsg.style.display = o.message ? 'block' : 'none';
+        mInput.style.display = o.withInput ? 'block' : 'none';
+        mInput.value = o.value || '';
+        mOk.textContent = o.confirmText || 'تأكيد';
+        mOk.className = 'mbtn ' + (o.danger ? 'danger' : 'primary');
+        modalEl.classList.add('open');
+        if (o.withInput) setTimeout(() => mInput.focus(), 60);
+        modalConfirm = () => {
+          const v = mInput.value.trim();
+          closeDialog();
+          o.onConfirm(v);
+        };
+      }
+      function closeDialog() { modalEl.classList.remove('open'); modalConfirm = null; }
+      mOk.addEventListener('click', () => { if (modalConfirm) modalConfirm(); });
+      $('mCancel').addEventListener('click', closeDialog);
+      modalEl.addEventListener('click', (e) => { if (e.target === modalEl) closeDialog(); });
 
-        if (!res.ok) {
-          rollback();
-          const base =
-            res.status === 502 || res.status === 503 || res.status === 429 || res.status === 504
-              ? 'السيرفر عليه ضغط مؤقت دابا. تسنى ثواني وعاود صيفط السؤال.'
-              : `وقع مشكل (${res.status}). حاول مرة أخرى.`;
-          const msg = data.error ? `${base}\n\n${data.error}` : base;
-          addBubble(msg, 'error');
+      /* ================= الرسائل ================= */
+      function buildMsg(m) {
+        const row = document.createElement('div');
+        if (m.role === 'user') {
+          row.className = 'row user';
+          const b = document.createElement('div');
+          b.className = 'msg user';
+          b.textContent = m.text;
+          row.appendChild(b);
+        } else {
+          row.className = 'row bot';
+          const av = document.createElement('div');
+          av.className = 'av';
+          av.textContent = '🎓';
+          const b = document.createElement('div');
+          b.className = 'msg bot';
+          const body = document.createElement('div');
+          body.className = 'md';
+          body.innerHTML = md(m.text);
+          const meta = document.createElement('div');
+          meta.className = 'meta';
+          const cp = document.createElement('button');
+          cp.type = 'button';
+          cp.className = 'copy-btn';
+          cp.textContent = 'نسخ';
+          cp.addEventListener('click', async () => {
+            const ok = await copyText(m.text);
+            cp.textContent = ok ? 'تم ✓' : 'ما تنسخاتش';
+            setTimeout(() => { cp.textContent = 'نسخ'; }, 1500);
+          });
+          meta.appendChild(cp);
+          b.appendChild(body);
+          b.appendChild(meta);
+          row.appendChild(av);
+          row.appendChild(b);
+        }
+        return row;
+      }
+
+      function buildEmpty() {
+        const w = document.createElement('div');
+        w.className = 'empty';
+        w.innerHTML =
+          '<div class="hero">🎓</div>' +
+          '<h2>مرحبا بيك فـ UMARUX AI</h2>' +
+          '<p>قول ليا المستوى والمادة والدرس اللي وحلتي فيه، وغادي نبسطوه دقة دقة.</p>';
+        const chips = document.createElement('div');
+        chips.className = 'chips';
+        SUGGESTIONS.forEach((s) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'chip';
+          const e = document.createElement('span');
+          e.className = 'e';
+          e.textContent = s.e;
+          const t = document.createElement('span');
+          t.textContent = s.t;
+          b.appendChild(e);
+          b.appendChild(t);
+          b.addEventListener('click', () => send(s.t));
+          chips.appendChild(b);
+        });
+        w.appendChild(chips);
+        return w;
+      }
+
+      function showTyping() {
+        removeTyping();
+        const row = document.createElement('div');
+        row.className = 'row bot';
+        row.innerHTML = '<div class="av">🎓</div><div class="msg bot"><div class="typing"><i></i><i></i><i></i></div></div>';
+        messagesEl.appendChild(row);
+        typingEl = row;
+        scrollBottom();
+      }
+      function removeTyping() {
+        if (typingEl) { typingEl.remove(); typingEl = null; }
+      }
+
+      function clearErrors() {
+        messagesEl.querySelectorAll('.err').forEach((e) => e.remove());
+      }
+
+      function scrollBottom() { messagesEl.scrollTop = messagesEl.scrollHeight; }
+
+      function focusLastQuestion() {
+        const users = messagesEl.querySelectorAll('.row.user');
+        const last = users[users.length - 1];
+        if (last) messagesEl.scrollTop = Math.max(0, last.offsetTop - 12);
+      }
+
+      function renderMessages() {
+        messagesEl.innerHTML = '';
+        typingEl = null;
+        const c = activeChat();
+        if (!c) return;
+        if (!c.messages.length) messagesEl.appendChild(buildEmpty());
+        else c.messages.forEach((m) => messagesEl.appendChild(buildMsg(m)));
+        if (busy && pendingId === c.id) showTyping();
+      }
+
+      function renderHeader() {
+        const c = activeChat();
+        brandSub.textContent = c && c.title ? c.title : DEFAULT_SUB;
+        langBtns.forEach((b) => b.classList.toggle('active', b.dataset.lang === state.lang));
+      }
+
+      function renderList() {
+        listEl.innerHTML = '';
+        const chats = sortedChats().filter((c) => c.messages.length);
+        if (!chats.length) {
+          const e = document.createElement('div');
+          e.className = 'list-empty';
+          e.textContent = 'ما كاين حتى محادثة بعد. بدا بسؤال!';
+          listEl.appendChild(e);
           return;
         }
+        chats.forEach((c) => {
+          const item = document.createElement('div');
+          item.className = 'chat-item' + (c.id === state.activeId ? ' active' : '');
 
-        const reply =
-          data?.candidates?.[0]?.content?.parts
-            ?.map((p) => p.text || '')
-            .join('')
-            .trim() || 'ما وصلنيش رد واضح، عاود صيفط السؤال.';
+          const first = c.messages.find((m) => m.role === 'user');
+          const ic = document.createElement('div');
+          ic.className = 'ci-ic';
+          ic.textContent = iconFor((c.title || '') + ' ' + (first ? first.text : ''));
+          if (c.unread) {
+            const dot = document.createElement('span');
+            dot.className = 'dot';
+            ic.appendChild(dot);
+          }
 
-        history.push({ role: 'model', parts: [{ text: reply }] });
-        addBubble(reply, 'bot', true);
-        messagesEl.scrollTop = Math.max(0, userBubble.offsetTop - 12);
-      } catch (_) {
-        typingBubble.remove();
-        rollback();
-        addBubble('تعذر الاتصال بالخادم. تأكد من الإنترنت وحاول مرة أخرى.', 'error');
-      } finally {
-        sendBtn.disabled = false;
+          const body = document.createElement('div');
+          body.className = 'ci-body';
+          const title = document.createElement('div');
+          title.className = 'ci-title';
+          title.textContent = c.title || 'محادثة جديدة';
+          const prev = document.createElement('div');
+          prev.className = 'ci-prev';
+          const lastMsg = c.messages[c.messages.length - 1];
+          prev.textContent = lastMsg
+            ? lastMsg.text.replace(/[*#`_>-]/g, '').replace(/\s+/g, ' ').trim().slice(0, 46)
+            : '';
+          body.appendChild(title);
+          body.appendChild(prev);
+
+          const side = document.createElement('div');
+          side.className = 'ci-side';
+          const time = document.createElement('div');
+          time.className = 'ci-time';
+          time.textContent = fmtTime(c.updated);
+          const acts = document.createElement('div');
+          acts.className = 'ci-actions';
+
+          const ren = document.createElement('button');
+          ren.type = 'button';
+          ren.className = 'mini';
+          ren.setAttribute('aria-label', 'تغيير الاسم');
+          ren.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4 12.5-12.5z"/></svg>';
+          ren.addEventListener('click', (e) => { e.stopPropagation(); renameChat(c); });
+
+          const del = document.createElement('button');
+          del.type = 'button';
+          del.className = 'mini del';
+          del.setAttribute('aria-label', 'حذف');
+          del.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>';
+          del.addEventListener('click', (e) => { e.stopPropagation(); deleteChat(c); });
+
+          acts.appendChild(ren);
+          acts.appendChild(del);
+          side.appendChild(time);
+          side.appendChild(acts);
+
+          item.appendChild(ic);
+          item.appendChild(body);
+          item.appendChild(side);
+          item.addEventListener('click', () => setActive(c.id));
+          listEl.appendChild(item);
+        });
       }
-    });
 
-    restoreOrStart();
+      function renderAll() {
+        renderHeader();
+        renderMessages();
+        renderList();
+      }
+
+      /* ================= المحادثات ================= */
+      function openDrawer() {
+        renderList();
+        drawerEl.classList.add('open');
+        overlayEl.classList.add('show');
+      }
+      function closeDrawer() {
+        drawerEl.classList.remove('open');
+        overlayEl.classList.remove('show');
+      }
+
+      function setActive(id) {
+        const prev = activeChat();
+        if (prev && prev.id !== id && !prev.messages.length && pendingId !== prev.id) {
+          state.chats = state.chats.filter((c) => c !== prev);
+        }
+        state.activeId = id;
+        const c = activeChat();
+        if (c) c.unread = false;
+        save();
+        clearErrors();
+        renderAll();
+        closeDrawer();
+        scrollBottom();
+      }
+
+      function newChat() {
+        const cur = activeChat();
+        if (cur && !cur.messages.length) { closeDrawer(); return; }
+        const c = newChatObj();
+        state.chats.push(c);
+        setActive(c.id);
+      }
+
+      function renameChat(c) {
+        openDialog({
+          title: 'تغيير اسم المحادثة',
+          withInput: true,
+          value: c.title,
+          confirmText: 'حفظ',
+          onConfirm: (v) => {
+            if (!v) return;
+            c.title = v;
+            save();
+            renderHeader();
+            renderList();
+          }
+        });
+      }
+
+      function deleteChat(c) {
+        openDialog({
+          title: 'حذف المحادثة؟',
+          message: 'غادي تتمسح هاد المحادثة نهائيا ومابقاش تقدر ترجع ليها.',
+          confirmText: 'حذف',
+          danger: true,
+          onConfirm: () => {
+            state.chats = state.chats.filter((x) => x !== c);
+            if (state.activeId === c.id) {
+              const next = sortedChats().find((x) => x.messages.length);
+              if (next) {
+                state.activeId = next.id;
+              } else {
+                const n = newChatObj();
+                state.chats.push(n);
+                state.activeId = n.id;
+              }
+              clearErrors();
+              save();
+              renderAll();
+            } else {
+              save();
+              renderList();
+            }
+          }
+        });
+      }
+
+      /* ================= الإرسال ================= */
+      function buildHistory(chat) {
+        let h = chat.messages
+          .filter((m) => m.text)
+          .map((m) => ({ role: m.role === 'user' ? 'user' : 'model', parts: [{ text: m.text }] }));
+        h = h.slice(-12);
+        while (h.length && h[0].role !== 'user') h.shift();
+        return h;
+      }
+
+      async function sendToFunction(payload) {
+        const endpoints = ['/.netlify/functions/chat', '/api/chat'];
+        let lastRes = null;
+        for (const ep of endpoints) {
+          const res = await fetch(ep, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          lastRes = res;
+          if (res.status !== 404) return res;
+        }
+        return lastRes;
+      }
+
+      function autoGrow() {
+        inputEl.style.height = 'auto';
+        inputEl.style.height = Math.min(inputEl.scrollHeight, 130) + 'px';
+      }
+
+      function fail(chat, text, hadTitle, status, detail) {
+        busy = false;
+        pendingId = null;
+        chat.messages.pop();
+        if (!hadTitle) chat.title = '';
+        if (!chat.messages.length && state.activeId !== chat.id) {
+          state.chats = state.chats.filter((c) => c !== chat);
+        }
+        save();
+        if (state.activeId === chat.id) {
+          renderMessages();
+          renderHeader();
+          const base = [429, 502, 503, 504].includes(status)
+            ? 'السيرفر عليه ضغط مؤقت دابا. تسنى ثواني وعاود صيفط السؤال.'
+            : status === 0
+              ? 'تعذر الاتصال بالخادم. تأكد من الإنترنت وحاول مرة أخرى.'
+              : 'وقع مشكل (' + status + '). حاول مرة أخرى.';
+          const err = document.createElement('div');
+          err.className = 'err';
+          err.textContent = base;
+          if (detail) {
+            const s = document.createElement('small');
+            s.textContent = detail;
+            err.appendChild(s);
+          }
+          messagesEl.appendChild(err);
+          scrollBottom();
+          if (!inputEl.value) { inputEl.value = text; autoGrow(); }
+        } else {
+          toast('فشل الإرسال، عاود حاول');
+        }
+        renderList();
+      }
+
+      async function send(raw) {
+        const text = (raw || '').trim();
+        if (!text) return;
+        if (busy) { toast('تسنى حتى يجاوبك...'); return; }
+
+        const chat = activeChat();
+        clearErrors();
+        const hadTitle = !!chat.title;
+        chat.messages.push({ role: 'user', text });
+        if (!chat.title) chat.title = makeTitle(text);
+        chat.updated = Date.now();
+        save();
+
+        const emptyEl = messagesEl.querySelector('.empty');
+        if (emptyEl) emptyEl.remove();
+        messagesEl.appendChild(buildMsg(chat.messages[chat.messages.length - 1]));
+        renderHeader();
+        renderList();
+
+        busy = true;
+        pendingId = chat.id;
+        sendBtn.disabled = true;
+        showTyping();
+
+        const payload = {
+          contents: buildHistory(chat),
+          systemInstruction: { parts: [{ text: langPrompts[state.lang] }] }
+        };
+
+        try {
+          const res = await sendToFunction(payload);
+          const data = await res.json().catch(() => ({}));
+          if (!state.chats.includes(chat)) return;
+
+          if (!res.ok) { fail(chat, text, hadTitle, res.status, data.error); return; }
+
+          const reply =
+            (data && data.candidates && data.candidates[0] && data.candidates[0].content &&
+              data.candidates[0].content.parts
+              ? data.candidates[0].content.parts.map((p) => p.text || '').join('').trim()
+              : '') || 'ما وصلنيش رد واضح، عاود صيفط السؤال.';
+
+          const botMsg = { role: 'bot', text: reply };
+          chat.messages.push(botMsg);
+          chat.updated = Date.now();
+
+          if (state.activeId === chat.id) {
+            removeTyping();
+            messagesEl.appendChild(buildMsg(botMsg));
+            focusLastQuestion();
+          } else {
+            chat.unread = true;
+            toast('وصلك جواب فـ «' + (chat.title || 'محادثة') + '»');
+          }
+          save();
+          renderList();
+        } catch (_) {
+          if (state.chats.includes(chat)) fail(chat, text, hadTitle, 0);
+        } finally {
+          busy = false;
+          pendingId = null;
+          sendBtn.disabled = false;
+          removeTyping();
+        }
+      }
+
+      /* ================= الأحداث ================= */
+      formEl.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (busy) { toast('تسنى حتى يجاوبك...'); return; }
+        const t = inputEl.value;
+        if (!t.trim()) return;
+        inputEl.value = '';
+        autoGrow();
+        send(t);
+      });
+
+      inputEl.addEventListener('input', autoGrow);
+      inputEl.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && !e.shiftKey && window.matchMedia('(pointer:fine)').matches) {
+          e.preventDefault();
+          formEl.requestSubmit ? formEl.requestSubmit() : formEl.dispatchEvent(new Event('submit', { cancelable: true }));
+        }
+      });
+
+      langBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.lang = btn.dataset.lang;
+          save();
+          renderHeader();
+        });
+      });
+
+      $('menuBtn').addEventListener('click', openDrawer);
+      $('closeDrawer').addEventListener('click', closeDrawer);
+      overlayEl.addEventListener('click', closeDrawer);
+      $('newBtn').addEventListener('click', newChat);
+      $('newBtn2').addEventListener('click', newChat);
+
+      $('shareBtn').addEventListener('click', async () => {
+        const url = 'https://umarux-ai.netlify.app';
+        if (navigator.share) {
+          try { await navigator.share({ title: 'UMARUX AI', url }); } catch (_) {}
+        } else {
+          const ok = await copyText(url);
+          toast(ok ? 'تم نسخ رابط التطبيق' : url);
+        }
+      });
+
+      /* ===== منع ريفريش التطبيق بالسحب ===== */
+      function keepOffTop() { if (window.scrollY < 1) window.scrollTo(0, 1); }
+      window.addEventListener('load', () => { keepOffTop(); setTimeout(keepOffTop, 300); });
+      window.addEventListener('scroll', keepOffTop, { passive: true });
+      window.addEventListener('resize', keepOffTop);
+      document.addEventListener('visibilitychange', keepOffTop);
+
+      let touchStartY = 0;
+      document.addEventListener('touchstart', (e) => {
+        touchStartY = e.touches[0].clientY;
+        keepOffTop();
+      }, { passive: true });
+
+      document.addEventListener('touchmove', (e) => {
+        if (e.target.closest && e.target.closest('input, textarea')) return;
+        const dy = e.touches[0].clientY - touchStartY;
+        const sc = [messagesEl, listEl].find((el) => el.contains(e.target));
+        if (sc) {
+          const atTop = sc.scrollTop <= 0;
+          const atBottom = sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 1;
+          if ((atTop && dy > 0) || (atBottom && dy < 0)) e.preventDefault();
+        } else {
+          e.preventDefault();
+        }
+      }, { passive: false });
+
+      /* ================= البداية ================= */
+      load();
+      if (!state.chats.length) {
+        const c = newChatObj();
+        state.chats.push(c);
+        state.activeId = c.id;
+      }
+      if (!getChat(state.activeId)) {
+        const first = sortedChats()[0];
+        state.activeId = first.id;
+      }
+      state.chats = state.chats.filter((c) => c.messages.length || c.id === state.activeId);
+      save();
+      renderAll();
+      scrollBottom();
+    })();
   </script>
 </body>
 </html>
