@@ -18,11 +18,11 @@ data class StudyLevel(
 )
 
 object CurriculumCatalog {
-    private fun path(id: String, label: String, type: String = "عام") =
+    private fun makePath(id: String, label: String, type: String = "عام") =
         StudyPath(id, label, type)
 
     private fun single(id: String, label: String) =
-        StudyLevel(id, label, listOf(path("${id}_all", "جميع المواد")))
+        StudyLevel(id, label, listOf(makePath("${id}_all", "جميع المواد")))
 
     val levels: List<StudyLevel> = listOf(
         single("primary_1", "الأولى ابتدائي"),
@@ -33,38 +33,38 @@ object CurriculumCatalog {
         single("primary_6", "السادسة ابتدائي"),
 
         StudyLevel("middle_7", "الأولى إعدادي", listOf(
-            path("middle_7_general", "المسلك العام"),
-            path("middle_7_international", "المسلك الدولي", "دولي")
+            makePath("middle_7_general", "المسلك العام"),
+            makePath("middle_7_international", "المسلك الدولي", "دولي")
         )),
         StudyLevel("middle_8", "الثانية إعدادي", listOf(
-            path("middle_8_general", "المسلك العام"),
-            path("middle_8_international", "المسلك الدولي", "دولي")
+            makePath("middle_8_general", "المسلك العام"),
+            makePath("middle_8_international", "المسلك الدولي", "دولي")
         )),
         StudyLevel("middle_9", "الثالثة إعدادي", listOf(
-            path("middle_9_general", "المسلك العام"),
-            path("middle_9_international", "المسلك الدولي", "دولي")
+            makePath("middle_9_general", "المسلك العام"),
+            makePath("middle_9_international", "المسلك الدولي", "دولي")
         )),
 
         StudyLevel("common_core", "الجذع المشترك", listOf(
-            path("cc_science_international", "علوم — مسلك دولي", "دولي"),
-            path("cc_literature_humanities", "آداب وعلوم إنسانية"),
-            path("cc_economics", "اقتصاد")
+            makePath("cc_science_international", "علوم — مسلك دولي", "دولي"),
+            makePath("cc_literature_humanities", "آداب وعلوم إنسانية"),
+            makePath("cc_economics", "اقتصاد")
         )),
 
         StudyLevel("bac_1", "الأولى باكالوريا", listOf(
-            path("bac1_math_international", "علوم رياضية — دولي", "دولي"),
-            path("bac1_experimental_international", "علوم تجريبية — دولي", "دولي"),
-            path("bac1_literature_humanities", "آداب وعلوم إنسانية")
+            makePath("bac1_math_international", "علوم رياضية — دولي", "دولي"),
+            makePath("bac1_experimental_international", "علوم تجريبية — دولي", "دولي"),
+            makePath("bac1_literature_humanities", "آداب وعلوم إنسانية")
         )),
 
         StudyLevel("bac_2", "الثانية باكالوريا", listOf(
-            path("bac2_math_international", "علوم رياضية — دولي", "دولي"),
-            path("bac2_physics_international", "علوم فيزيائية — دولي", "دولي"),
-            path("bac2_life_earth_international", "علوم الحياة والأرض — دولي", "دولي"),
-            path("bac2_physics_general", "علوم فيزيائية — عام"),
-            path("bac2_literature", "آداب"),
-            path("bac2_humanities", "علوم إنسانية"),
-            path("bac2_economics", "علوم اقتصادية")
+            makePath("bac2_math_international", "علوم رياضية — دولي", "دولي"),
+            makePath("bac2_physics_international", "علوم فيزيائية — دولي", "دولي"),
+            makePath("bac2_life_earth_international", "علوم الحياة والأرض — دولي", "دولي"),
+            makePath("bac2_physics_general", "علوم فيزيائية — عام"),
+            makePath("bac2_literature", "آداب"),
+            makePath("bac2_humanities", "علوم إنسانية"),
+            makePath("bac2_economics", "علوم اقتصادية")
         ))
     )
 
