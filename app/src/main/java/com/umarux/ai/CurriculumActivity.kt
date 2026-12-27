@@ -59,8 +59,13 @@ class CurriculumActivity : ComponentActivity() {
             )) {
                 CurriculumScreen(
                     onBack = { finish() },
-                    onAsk = { level, path, subject ->
-                        val prompt = "أنا أدرس في ${level.label}، ${path.label}. أريد درس مادة $subject حسب المقرر المغربي الخاص بهذا المسلك. ابدأ بتحديد المحاور ثم اشرح الدرس بالتدرج، وبعده أعطني تمارين متدرجة مع التصحيح المفصل. لا تخترع معلومات عن المقرر إذا لم تكن متأكداً."
+                    onAsk = { level, path, subject, section ->
+                        val request = when (section) {
+                            "lessons" -> "اعرض فهرساً منظماً لمحاور ودروس مادة $subject لهذا المستوى والمسلك وفق المنهاج المغربي. بعد الفهرس ابدأ بشرح أول درس شرحاً أصلياً ومفصلاً مع الأهداف والمفاهيم والأمثلة والخلاصة. لا تنسب درساً للمنهاج إذا لم تكن متأكداً، وصرح بما يحتاج تحققاً."
+                            "exercises" -> "أنشئ سلسلة تمارين أصلية ومتدرجة في مادة $subject لهذا المستوى والمسلك، تغطي أهم مكتسبات المنهاج المغربي. ابدأ بتمارين تطبيقية ثم تمارين إدماجية، واترك الحلول لطلبها لاحقاً. اذكر المهارة المستهدفة لكل تمرين."
+                            else -> "قدّم التصحيح النموذجي المفصل لتمارين مادة $subject لهذا المستوى والمسلك، مع خطوات الحل والتعليل والأخطاء الشائعة وطريقة التحقق من الجواب. إذا لم أرسل تمريناً، أنشئ تمارين أصلية قصيرة ثم صححها."
+                        }
+                        val prompt = "السياق الدراسي: ${level.label} — ${path.label} — مادة $subject.\nالمطلوب: $request\nاللغة: العربية المبسطة مع المصطلحات الفرنسية عند الحاجة. المحتوى مجاني وأصلي، منظم بعناوين واضحة، ولا تنسخ كتاباً مدرسياً محمياً."
                         startActivity(Intent(this, MainActivity::class.java).putExtra("curriculum_prompt", prompt))
                     }
                 )
@@ -72,11 +77,12 @@ class CurriculumActivity : ComponentActivity() {
 @Composable
 private fun CurriculumScreen(
     onBack: () -> Unit,
-    onAsk: (StudyLevel, StudyPath, String) -> Unit
+    onAsk: (StudyLevel, StudyPath, String, String) -> Unit
 ) {
     var level by remember { mutableStateOf(CurriculumCatalog.levels.first()) }
     var path by remember { mutableStateOf(level.paths.first()) }
     var expanded by remember { mutableStateOf(false) }
+    var selectedSubject by remember { mutableStateOf("") }
     BackHandler { onBack() }
 
     Column(Modifier.fillMaxSize().background(CBg)) {
@@ -127,12 +133,29 @@ private fun CurriculumScreen(
         Text("المواد الدراسية", color = CGold, fontWeight = FontWeight.Bold, modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp))
         LazyColumn(contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             items(subjectsFor(level.id, path.id)) { subject ->
-                Surface(onClick = { onAsk(level, path, subject) }, color = CCard, shape = RoundedCornerShape(14.dp), modifier = Modifier.fillMaxWidth()) {
-                    Row(Modifier.padding(15.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Icon(Icons.Default.School, null, tint = CGreen)
-                        Spacer(Modifier.width(12.dp))
-                        Text(subject, color = CText, modifier = Modifier.weight(1f), fontWeight = FontWeight.Medium)
-                        Text("ابدأ ←", color = CGold, fontSize = 12.sp)
+                Column(verticalArrangement = Arrangement.spacedBy(7.dp)) {
+                    Surface(onClick = { selectedSubject = if (selectedSubject == subject) "" else subject },
+                        color = if (selectedSubject == subject) CGreen.copy(alpha = .18f) else CCard,
+                        shape = RoundedCornerShape(14.dp), modifier = Modifier.fillMaxWidth()) {
+                        Row(Modifier.padding(15.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Icon(Icons.Default.School, null, tint = CGreen)
+                            Spacer(Modifier.width(12.dp))
+                            Text(subject, color = CText, modifier = Modifier.weight(1f), fontWeight = FontWeight.Medium)
+                            Text(if (selectedSubject == subject) "إغلاق ↑" else "المحتوى ↓", color = CGold, fontSize = 12.sp)
+                        }
+                    }
+                    if (selectedSubject == subject) {
+                        Text("اختار شنو بغيتي فـ $subject:", color = CMuted, fontSize = 12.sp)
+                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth()) {
+                            listOf("lessons" to "📚 الدروس", "exercises" to "✍️ التمارين", "solutions" to "✅ التصحيح").forEach { (key, label) ->
+                                Surface(onClick = { onAsk(level, path, subject, key) },
+                                    color = CPanel, shape = RoundedCornerShape(10.dp),
+                                    modifier = Modifier.weight(1f)) {
+                                    Text(label, color = CGold, fontSize = 12.sp, textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                                        modifier = Modifier.padding(vertical = 12.dp, horizontal = 3.dp))
+                                }
+                            }
+                        }
                     }
                 }
             }
