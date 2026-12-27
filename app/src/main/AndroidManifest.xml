@@ -9,6 +9,7 @@
         android:theme="@style/Theme.UmaruxAI"
         android:usesCleartextTraffic="false">
         <activity android:name=".DocumentActivity" android:exported="false" />
+        <activity android:name=".OfficialLibraryActivity" android:exported="false" />
         <activity android:name=".CurriculumActivity" android:exported="false" />
         <activity
             android:name=".MainActivity"
