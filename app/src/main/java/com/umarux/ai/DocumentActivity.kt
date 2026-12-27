@@ -133,6 +133,15 @@ class DocumentActivity : ComponentActivity() {
                 DocumentScreen(
                     level = level, path = path, subject = subject, section = section, doc = doc,
                     onBack = { finish() },
+                    onOfficialResources = {
+                        val cycle = when {
+                            levelId.startsWith("primary") -> "1"
+                            levelId.startsWith("middle") -> "2"
+                            else -> "3"
+                        }
+                        val url = "https://telmidtice.men.gov.ma/courses?level=$cycle"
+                        startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse(url)))
+                    },
                     onAsk = {
                         val prompt = "أنا أراجع $level — $path — $subject — درس: ${doc?.title ?: "المادة"}. اشرح لي النقطة التي لم أفهمها خطوة بخطوة وبأمثلة مناسبة لمستواي."
                         startActivity(Intent(this, MainActivity::class.java).putExtra("curriculum_prompt", prompt))
@@ -146,7 +155,8 @@ class DocumentActivity : ComponentActivity() {
 @Composable
 private fun DocumentScreen(
     level: String, path: String, subject: String, section: String,
-    doc: StudyDocument?, onBack: () -> Unit, onAsk: () -> Unit
+    doc: StudyDocument?, onBack: () -> Unit,
+    onOfficialResources: () -> Unit, onAsk: () -> Unit
 ) {
     BackHandler { onBack() }
     val heading = when (section) {
@@ -173,15 +183,20 @@ private fun DocumentScreen(
                 Spacer(Modifier.height(12.dp))
                 Text("هذه الوثيقة لم تُضف إلى المكتبة بعد", color = DocText, fontWeight = FontWeight.Bold, fontSize = 18.sp)
                 Spacer(Modifier.height(8.dp))
-                Text("المكتبة ستضم وثائق مستقلة لكل مستوى ومسلك ومادة. لن نعرض شرحاً مولداً على أنه وثيقة جاهزة.", color = DocMuted)
+                Text("هذه المادة لم تُضف بعد إلى وثائق UMARUX الداخلية. للوصول إلى الدروس والملخصات والتمارين المصححة الرسمية، افتح مكتبة TelmidTICE التابعة للوزارة. لن نعرض محتوى ناقصاً على أنه مقرر السنة كاملاً.", color = DocMuted)
                 Spacer(Modifier.height(18.dp))
-                Button(onClick = onAsk, colors = ButtonDefaults.buttonColors(containerColor = DocGold, contentColor = DocBg)) {
-                    Text("لم أفهم — اسأل المساعد")
+                Button(onClick = onOfficialResources, colors = ButtonDefaults.buttonColors(containerColor = DocGold, contentColor = DocBg)) {
+                    Text("فتح مكتبة الدروس الرسمية")
+                }
+                Spacer(Modifier.height(8.dp))
+                OutlinedButton(onClick = onAsk) {
+                    Text("لم أفهم — اسأل المساعد", color = DocGold)
                 }
             }
         } else {
             Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Text(doc.title, color = DocGold, fontSize = 22.sp, fontWeight = FontWeight.Bold)
+                Text("وثيقة تجريبية واحدة — لا تمثل جميع دروس السنة", color = DocMuted, fontSize = 12.sp)
                 Surface(color = DocCard, shape = RoundedCornerShape(16.dp)) {
                     Text(body.orEmpty(), color = DocText, fontSize = 16.sp, lineHeight = 27.sp, modifier = Modifier.padding(17.dp))
                 }
