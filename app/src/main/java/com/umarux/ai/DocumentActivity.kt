@@ -139,8 +139,10 @@ class DocumentActivity : ComponentActivity() {
                             levelId.startsWith("middle") -> "2"
                             else -> "3"
                         }
-                        val url = "https://telmidtice.men.gov.ma/courses?level=$cycle"
-                        startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse(url)))
+                        startActivity(Intent(this, OfficialLibraryActivity::class.java)
+                            .putExtra("cycle", cycle)
+                            .putExtra("level_label", level)
+                            .putExtra("subject", subject))
                     },
                     onAsk = {
                         val prompt = "أنا أراجع $level — $path — $subject — درس: ${doc?.title ?: "المادة"}. اشرح لي النقطة التي لم أفهمها خطوة بخطوة وبأمثلة مناسبة لمستواي."
