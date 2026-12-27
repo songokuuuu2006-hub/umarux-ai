@@ -21,6 +21,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.ArrowUpward
 import androidx.compose.material.icons.filled.Chat
+import androidx.compose.material.icons.filled.MenuBook
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.School
@@ -194,7 +195,7 @@ class MainActivity : ComponentActivity() {
         val context = LocalContext.current
         val chat = activeChat()
         val listState = rememberLazyListState()
-        var draft by remember { mutableStateOf("") }
+        var draft by remember { mutableStateOf(intent.getStringExtra("curriculum_prompt") ?: "") }
         val snackbar = remember { SnackbarHostState() }
         val drawerState = rememberDrawerState(DrawerValue.Closed)
 
@@ -257,6 +258,7 @@ class MainActivity : ComponentActivity() {
                             Text("UMARUX AI", color = MainText, fontWeight = FontWeight.ExtraBold, fontSize = 18.sp)
                             Text(chat?.title ?: "نفهمك قبل ما نجاوبك", color = Muted, fontSize = 11.sp, maxLines = 1)
                         }
+                        IconButton(onClick = { startActivity(Intent(context, CurriculumActivity::class.java)) }) { Icon(Icons.Default.MenuBook, null, tint = Gold) }
                         IconButton(onClick = { newChat(); draft = "" }) { Icon(Icons.Default.Add, null, tint = Green) }
                         IconButton(onClick = {
                             val share = Intent(Intent.ACTION_SEND).apply {
