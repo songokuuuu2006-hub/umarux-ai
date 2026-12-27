@@ -25,6 +25,8 @@ object CurriculumCatalog {
         StudyLevel(id, label, listOf(path("${id}_all", "جميع المواد")))
 
     val levels: List<StudyLevel> = listOf(
+        single("primary_1", "الأولى ابتدائي"),
+        single("primary_2", "الثانية ابتدائي"),
         single("primary_3", "الثالثة ابتدائي"),
         single("primary_4", "الرابعة ابتدائي"),
         single("primary_5", "الخامسة ابتدائي"),
