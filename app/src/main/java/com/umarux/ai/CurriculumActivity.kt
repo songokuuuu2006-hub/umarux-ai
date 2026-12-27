@@ -60,13 +60,18 @@ class CurriculumActivity : ComponentActivity() {
                 CurriculumScreen(
                     onBack = { finish() },
                     onAsk = { level, path, subject, section ->
-                        val request = when (section) {
-                            "lessons" -> "اعرض فهرساً منظماً لمحاور ودروس مادة $subject لهذا المستوى والمسلك وفق المنهاج المغربي. بعد الفهرس ابدأ بشرح أول درس شرحاً أصلياً ومفصلاً مع الأهداف والمفاهيم والأمثلة والخلاصة. لا تنسب درساً للمنهاج إذا لم تكن متأكداً، وصرح بما يحتاج تحققاً."
-                            "exercises" -> "أنشئ سلسلة تمارين أصلية ومتدرجة في مادة $subject لهذا المستوى والمسلك، تغطي أهم مكتسبات المنهاج المغربي. ابدأ بتمارين تطبيقية ثم تمارين إدماجية، واترك الحلول لطلبها لاحقاً. اذكر المهارة المستهدفة لكل تمرين."
-                            else -> "قدّم التصحيح النموذجي المفصل لتمارين مادة $subject لهذا المستوى والمسلك، مع خطوات الحل والتعليل والأخطاء الشائعة وطريقة التحقق من الجواب. إذا لم أرسل تمريناً، أنشئ تمارين أصلية قصيرة ثم صححها."
+                        if (section == "assistant") {
+                            val prompt = "السياق الدراسي: ${level.label} — ${path.label} — مادة $subject. اشرح للتلميذ النقطة التي لم يفهمها خطوة بخطوة وبأمثلة."
+                            startActivity(Intent(this, MainActivity::class.java).putExtra("curriculum_prompt", prompt))
+                        } else {
+                            startActivity(Intent(this, DocumentActivity::class.java)
+                                .putExtra("level_id", level.id)
+                                .putExtra("level_label", level.label)
+                                .putExtra("path_id", path.id)
+                                .putExtra("path_label", path.label)
+                                .putExtra("subject", subject)
+                                .putExtra("section", section))
                         }
-                        val prompt = "السياق الدراسي: ${level.label} — ${path.label} — مادة $subject.\nالمطلوب: $request\nاللغة: العربية المبسطة مع المصطلحات الفرنسية عند الحاجة. المحتوى مجاني وأصلي، منظم بعناوين واضحة، ولا تنسخ كتاباً مدرسياً محمياً."
-                        startActivity(Intent(this, MainActivity::class.java).putExtra("curriculum_prompt", prompt))
                     }
                 )
             }
