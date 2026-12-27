@@ -195,9 +195,13 @@ class MainActivity : ComponentActivity() {
         val listState = rememberLazyListState()
         var draft by remember { mutableStateOf("") }
         val snackbar = remember { SnackbarHostState() }
+        val drawerState = rememberDrawerState(DrawerValue.Closed)
 
         LaunchedEffect(chat?.messages?.size, sending) {
             if (chat != null && chat.messages.isNotEmpty()) listState.animateScrollToItem(chat.messages.size - 1)
+        }
+        LaunchedEffect(drawerOpen) {
+            if (drawerOpen) drawerState.open() else drawerState.close()
         }
         LaunchedEffect(errorText) {
             if (errorText.isNotBlank()) snackbar.showSnackbar(errorText)
@@ -205,7 +209,7 @@ class MainActivity : ComponentActivity() {
         BackHandler(drawerOpen) { drawerOpen = false }
 
         ModalNavigationDrawer(
-            drawerState = rememberDrawerState(if (drawerOpen) DrawerValue.Open else DrawerValue.Closed),
+            drawerState = drawerState,
             drawerContent = {
                 ModalDrawerSheet(
                     drawerContainerColor = Panel,
