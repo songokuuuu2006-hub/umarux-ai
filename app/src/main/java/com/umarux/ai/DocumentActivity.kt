@@ -36,84 +36,63 @@ private data class StudyDocument(
 )
 
 private fun documentFor(levelId: String, subject: String): StudyDocument? {
-    // First original offline document pack. More packs can be added without increasing
-    // the base APK with large PDF collections.
     if (levelId == "middle_9" && subject == "الرياضيات") return StudyDocument(
         title = "الأعداد الحقيقية والجذور المربعة",
         lesson = """
             **1. الأعداد الحقيقية**
-
-            تضم مجموعة الأعداد الحقيقية الأعداد النسبية وغير النسبية. نرمز إليها بالرمز ℝ.
-            العدد النسبي يمكن كتابته على شكل كسر a/b حيث a وb عددان صحيحان وb لا يساوي الصفر.
-            مثال: 3/4 و-2 و0.5 أعداد نسبية.
-            أما العدد غير النسبي فلا يمكن كتابته على شكل كسر من عددين صحيحين، مثل √2 وπ.
+            تضم مجموعة الأعداد الحقيقية الأعداد النسبية وغير النسبية، ونرمز إليها بـ ℝ.
+            العدد النسبي يمكن كتابته على شكل a/b حيث a وb صحيحان وb لا يساوي الصفر.
+            مثال: 3/4 و-2 و0.5. أما √2 وπ فعددان غير نسبيين.
 
             **2. الجذر المربع**
-
-            إذا كان a عدداً موجباً أو منعدماً، فإن √a هو العدد الموجب أو المنعدم الذي مربعه يساوي a.
-            أمثلة: √25 = 5 لأن 5² = 25، و√0 = 0.
-            لا نكتب √(a+b) = √a + √b بصفة عامة؛ فمثلاً √(9+16)=5 بينما √9+√16=7.
+            إذا كان a موجباً أو منعدماً، فإن √a هو العدد غير السالب الذي مربعه a.
+            مثال: √25 = 5 لأن 5² = 25.
 
             **3. تبسيط الجذور**
-
             نبحث عن مربع كامل داخل العدد:
-            √72 = √(36×2) = 6√2.
-            و√50 = √(25×2) = 5√2.
+            √72 = √(36×2) = 6√2، و√50 = 5√2.
 
             **4. العمليات**
-
-            إذا كان a وb موجبين أو منعدمين:
-            √a × √b = √(ab).
-            وإذا كان b موجباً: √a / √b = √(a/b).
+            √a × √b = √(ab) عندما يكون a وb غير سالبين.
             مثال: √3 × √12 = √36 = 6.
+            انتبه: √(a+b) لا تساوي عموماً √a + √b.
 
-            **5. مقارنة الأعداد**
-
+            **5. المقارنة**
             لمقارنة جذرين موجبين يمكن مقارنة مربعيهما.
-            مثال: √7 أصغر من 3 لأن 7 أصغر من 9 و3²=9.
-
-            **خلاصة**
-            - الجذر المربع عدد غير سالب.
-            - نستخرج المربعات الكاملة لتبسيط الجذور.
-            - خاصية √(a+b)=√a+√b غير صحيحة عموماً.
-            - عند مقارنة عددين موجبين يمكن الاستعانة بمربعيهما.
+            مثال: √7 أصغر من 3 لأن 7 أصغر من 9.
         """.trimIndent(),
         exercises = """
             **التمرين 1 — تصنيف**
-            صنّف الأعداد التالية إلى نسبية وغير نسبية:  -3 ؛ 0.25 ؛ √5 ؛ 7/2 ؛ π.
+            صنّف: -3 ؛ 0.25 ؛ √5 ؛ 7/2 ؛ π إلى أعداد نسبية وغير نسبية.
 
             **التمرين 2 — تبسيط**
-            بسّط:  √48 ، √75 ، √108.
+            بسّط: √48 ، √75 ، √108.
 
             **التمرين 3 — عمليات**
-            احسب وبسّط:  √2×√18 ، √5×√20 ، √72/√2.
+            احسب وبسّط: √2×√18 ، √5×√20 ، √72/√2.
 
-            **التمرين 4 — انتبه للخاصية**
-            هل المساواة √(16+9)=√16+√9 صحيحة؟ علّل جوابك بالحساب.
+            **التمرين 4 — تحقق**
+            هل √(16+9)=√16+√9؟ علّل بالحساب.
 
             **التمرين 5 — مقارنة**
             قارن بين √11 و3، ثم بين √20 و4.
         """.trimIndent(),
         solutions = """
-            **تصحيح التمرين 1**
-            الأعداد النسبية: -3 و0.25 و7/2. الأعداد غير النسبية: √5 وπ.
+            **تصحيح 1**
+            النسبية: -3 و0.25 و7/2. غير النسبية: √5 وπ.
 
-            **تصحيح التمرين 2**
-            √48=√(16×3)=4√3.
-            √75=√(25×3)=5√3.
-            √108=√(36×3)=6√3.
+            **تصحيح 2**
+            √48=4√3، و√75=5√3، و√108=6√3.
 
-            **تصحيح التمرين 3**
-            √2×√18=√36=6.
-            √5×√20=√100=10.
-            √72/√2=√36=6.
+            **تصحيح 3**
+            √2×√18=6، و√5×√20=10، و√72/√2=6.
 
-            **تصحيح التمرين 4**
-            الطرف الأيسر √25=5، والطرف الأيمن 4+3=7؛ إذن المساواة خاطئة.
+            **تصحيح 4**
+            الطرف الأيسر √25=5، والطرف الأيمن 4+3=7؛ المساواة خاطئة.
 
-            **تصحيح التمرين 5**
+            **تصحيح 5**
             √11 أكبر من 3 لأن 11 أكبر من 9.
-            √20 أكبر من 4 لأن 20 أكبر من 16 و4²=16.
+            √20 أكبر من 4 لأن 20 أكبر من 16.
         """.trimIndent()
     )
     return null
@@ -133,17 +112,6 @@ class DocumentActivity : ComponentActivity() {
                 DocumentScreen(
                     level = level, path = path, subject = subject, section = section, doc = doc,
                     onBack = { finish() },
-                    onOfficialResources = {
-                        val cycle = when {
-                            levelId.startsWith("primary") -> "1"
-                            levelId.startsWith("middle") -> "2"
-                            else -> "3"
-                        }
-                        startActivity(Intent(this, OfficialLibraryActivity::class.java)
-                            .putExtra("cycle", cycle)
-                            .putExtra("level_label", level)
-                            .putExtra("subject", subject))
-                    },
                     onAsk = {
                         val prompt = "أنا أراجع $level — $path — $subject — درس: ${doc?.title ?: "المادة"}. اشرح لي النقطة التي لم أفهمها خطوة بخطوة وبأمثلة مناسبة لمستواي."
                         startActivity(Intent(this, MainActivity::class.java).putExtra("curriculum_prompt", prompt))
@@ -157,8 +125,7 @@ class DocumentActivity : ComponentActivity() {
 @Composable
 private fun DocumentScreen(
     level: String, path: String, subject: String, section: String,
-    doc: StudyDocument?, onBack: () -> Unit,
-    onOfficialResources: () -> Unit, onAsk: () -> Unit
+    doc: StudyDocument?, onBack: () -> Unit, onAsk: () -> Unit
 ) {
     BackHandler { onBack() }
     val heading = when (section) {
@@ -180,25 +147,19 @@ private fun DocumentScreen(
             }
         }
         if (doc == null) {
-            Column(Modifier.fillMaxSize().padding(20.dp), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
+            Column(Modifier.fillMaxSize().padding(22.dp), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
                 Text("📚", fontSize = 38.sp)
                 Spacer(Modifier.height(12.dp))
-                Text("هذه الوثيقة لم تُضف إلى المكتبة بعد", color = DocText, fontWeight = FontWeight.Bold, fontSize = 18.sp)
+                Text("هذا المحتوى لم يُضف بعد إلى مكتبة UMARUX", color = DocText, fontWeight = FontWeight.Bold, fontSize = 18.sp)
                 Spacer(Modifier.height(8.dp))
-                Text("هذه المادة لم تُضف بعد إلى وثائق UMARUX الداخلية. للوصول إلى الدروس والملخصات والتمارين المصححة الرسمية، افتح مكتبة TelmidTICE التابعة للوزارة. لن نعرض محتوى ناقصاً على أنه مقرر السنة كاملاً.", color = DocMuted)
+                Text("لن نفتح منصة خارجية ولن نطلب أي حساب مدرسي. ستظهر هنا وثائق الدروس والتمارين والتصحيحات التي تُضاف إلى مكتبة UMARUX نفسها. لا نعرض محتوى غير موجود على أنه درس كامل.", color = DocMuted)
                 Spacer(Modifier.height(18.dp))
-                Button(onClick = onOfficialResources, colors = ButtonDefaults.buttonColors(containerColor = DocGold, contentColor = DocBg)) {
-                    Text("فتح مكتبة الدروس الرسمية")
-                }
-                Spacer(Modifier.height(8.dp))
-                OutlinedButton(onClick = onAsk) {
-                    Text("لم أفهم — اسأل المساعد", color = DocGold)
-                }
+                OutlinedButton(onClick = onAsk) { Text("لم أفهم — اسأل المساعد", color = DocGold) }
             }
         } else {
             Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Text(doc.title, color = DocGold, fontSize = 22.sp, fontWeight = FontWeight.Bold)
-                Text("وثيقة تجريبية واحدة — لا تمثل جميع دروس السنة", color = DocMuted, fontSize = 12.sp)
+                Text("وثيقة أولية ضمن المكتبة — ليست تغطية كاملة للمقرر", color = DocMuted, fontSize = 12.sp)
                 Surface(color = DocCard, shape = RoundedCornerShape(16.dp)) {
                     Text(body.orEmpty(), color = DocText, fontSize = 16.sp, lineHeight = 27.sp, modifier = Modifier.padding(17.dp))
                 }
