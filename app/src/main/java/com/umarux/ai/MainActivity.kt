@@ -197,6 +197,14 @@ class MainActivity : ComponentActivity() {
         val listState = rememberLazyListState()
         var draft by remember { mutableStateOf(intent.getStringExtra("curriculum_prompt") ?: "") }
         val snackbar = remember { SnackbarHostState() }
+
+        LaunchedEffect(Unit) {
+            val initialPrompt = draft.trim()
+            if (initialPrompt.isNotEmpty()) {
+                draft = ""
+                sendMessage(initialPrompt)
+            }
+        }
         val drawerState = rememberDrawerState(DrawerValue.Closed)
 
         LaunchedEffect(chat?.messages?.size, sending) {
