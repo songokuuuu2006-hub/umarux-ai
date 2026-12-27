@@ -5,6 +5,10 @@ on:
   push:
     branches: [ "android-native-v1" ]
 
+concurrency:
+  group: umarux-android-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
