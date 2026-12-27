@@ -31,22 +31,78 @@ private val CGold = Color(0xFFF5C451)
 private val CText = Color(0xFFF3FAF6)
 private val CMuted = Color(0xFF9FC2B0)
 
-private val subjectMap = mapOf(
-    "primary" to listOf("اللغة العربية", "اللغة الفرنسية", "الرياضيات", "النشاط العلمي", "التربية الإسلامية", "الاجتماعيات"),
-    "middle" to listOf("اللغة العربية", "اللغة الفرنسية", "اللغة الإنجليزية", "الرياضيات", "علوم الحياة والأرض", "الفيزياء والكيمياء", "الاجتماعيات", "التربية الإسلامية", "التكنولوجيا"),
-    "science" to listOf("الرياضيات", "الفيزياء والكيمياء", "علوم الحياة والأرض", "اللغة الفرنسية", "اللغة العربية", "اللغة الإنجليزية", "الفلسفة", "التربية الإسلامية"),
-    "literature" to listOf("اللغة العربية", "اللغة الفرنسية", "اللغة الإنجليزية", "الفلسفة", "التاريخ والجغرافيا", "التربية الإسلامية"),
-    "economics" to listOf("الاقتصاد العام والإحصاء", "المحاسبة", "التنظيم الإداري", "الرياضيات", "القانون", "اللغة العربية", "اللغة الفرنسية", "اللغة الإنجليزية"),
-    "bac2" to listOf("الرياضيات", "الفيزياء والكيمياء", "علوم الحياة والأرض", "الفلسفة", "اللغة العربية", "اللغة الفرنسية", "اللغة الإنجليزية", "التربية الإسلامية")
+private val primarySubjects = listOf(
+    "اللغة العربية", "اللغة الفرنسية", "اللغة الأمازيغية", "الرياضيات",
+    "النشاط العلمي", "التربية الإسلامية", "التربية الفنية", "التربية البدنية"
+)
+
+private val middleSubjects = listOf(
+    "اللغة العربية", "اللغة الفرنسية", "اللغة الإنجليزية", "الرياضيات",
+    "علوم الحياة والأرض", "الفيزياء والكيمياء", "الاجتماعيات",
+    "التربية الإسلامية", "التكنولوجيا", "التربية البدنية"
+)
+
+private val commonScienceSubjects = listOf(
+    "الرياضيات", "الفيزياء والكيمياء", "علوم الحياة والأرض",
+    "اللغة العربية", "اللغة الفرنسية", "اللغة الإنجليزية",
+    "التربية الإسلامية", "الفلسفة", "الاجتماعيات", "التربية البدنية"
+)
+
+private val commonLiteratureSubjects = listOf(
+    "اللغة العربية", "اللغة الفرنسية", "اللغة الإنجليزية",
+    "التربية الإسلامية", "الفلسفة", "التاريخ والجغرافيا",
+    "الرياضيات", "علوم الحياة والأرض", "التربية البدنية"
+)
+
+private val commonEconomicsSubjects = listOf(
+    "الاقتصاد العام والإحصاء", "المحاسبة", "التنظيم الإداري",
+    "القانون", "الرياضيات", "اللغة العربية", "اللغة الفرنسية",
+    "اللغة الإنجليزية", "التربية الإسلامية", "الفلسفة",
+    "التاريخ والجغرافيا", "التربية البدنية"
+)
+
+private val bacScienceSubjects = listOf(
+    "الرياضيات", "الفيزياء والكيمياء", "علوم الحياة والأرض",
+    "اللغة العربية", "اللغة الفرنسية", "اللغة الإنجليزية",
+    "التربية الإسلامية", "الفلسفة", "التاريخ والجغرافيا",
+    "التربية البدنية"
+)
+
+private val bacLiteratureSubjects = listOf(
+    "اللغة العربية", "اللغة الفرنسية", "اللغة الإنجليزية",
+    "التربية الإسلامية", "الفلسفة", "التاريخ والجغرافيا",
+    "الرياضيات", "التربية البدنية"
+)
+
+private val bacHumanitiesSubjects = listOf(
+    "اللغة العربية", "اللغة الفرنسية", "اللغة الإنجليزية",
+    "التربية الإسلامية", "الفلسفة", "التاريخ والجغرافيا",
+    "الرياضيات", "التربية البدنية"
+)
+
+private val bacEconomicsSubjects = listOf(
+    "الاقتصاد العام والإحصاء", "المحاسبة", "التنظيم الإداري",
+    "القانون", "الرياضيات", "اللغة العربية", "اللغة الفرنسية",
+    "اللغة الإنجليزية", "التربية الإسلامية", "الفلسفة",
+    "التاريخ والجغرافيا", "التربية البدنية"
 )
 
 private fun subjectsFor(levelId: String, pathId: String): List<String> = when {
-    levelId.startsWith("primary") -> subjectMap.getValue("primary")
-    levelId.startsWith("middle") -> subjectMap.getValue("middle")
-    pathId.contains("economics") -> subjectMap.getValue("economics")
-    pathId.contains("literature") || pathId.contains("humanities") -> subjectMap.getValue("literature")
-    levelId == "bac_2" -> subjectMap.getValue("bac2")
-    else -> subjectMap.getValue("science")
+    levelId.startsWith("primary") -> {
+        val year = levelId.substringAfter("primary_").toIntOrNull() ?: 1
+        if (year >= 4) primarySubjects + "الاجتماعيات" else primarySubjects
+    }
+    levelId.startsWith("middle") -> middleSubjects
+    pathId.contains("economics") -> commonEconomicsSubjects
+    pathId.contains("literature") -> commonLiteratureSubjects
+    pathId.contains("humanities") -> if (levelId == "bac_2") bacHumanitiesSubjects else commonLiteratureSubjects
+    levelId == "common_core" && pathId.contains("science") -> commonScienceSubjects
+    levelId == "bac_1" -> bacScienceSubjects
+    levelId == "bac_2" && pathId.contains("literature") -> bacLiteratureSubjects
+    levelId == "bac_2" && pathId.contains("physics") -> bacScienceSubjects
+    levelId == "bac_2" && pathId.contains("life_earth") -> bacScienceSubjects
+    levelId == "bac_2" && pathId.contains("math") -> bacScienceSubjects
+    else -> commonScienceSubjects
 }
 
 class CurriculumActivity : ComponentActivity() {
