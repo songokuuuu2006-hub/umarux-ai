@@ -113,7 +113,7 @@ private fun documentFor(levelId: String, subject: String): StudyDocument? {
 
             **تصحيح التمرين 5**
             √11 أكبر من 3 لأن 11 أكبر من 9.
-            √20 أصغر من 4 لأن 20 أصغر من 16؟ لا؛ الصحيح أن 20 أكبر من 16، إذن √20 أكبر من 4.
+            √20 أكبر من 4 لأن 20 أكبر من 16 و4²=16.
         """.trimIndent()
     )
     return null
