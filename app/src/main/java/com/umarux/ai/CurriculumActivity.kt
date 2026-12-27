@@ -152,7 +152,7 @@ private fun CurriculumScreen(
                     if (selectedSubject == subject) {
                         Text("اختار شنو بغيتي فـ $subject:", color = CMuted, fontSize = 12.sp)
                         Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth()) {
-                            listOf("lessons" to "📚 الدروس", "exercises" to "✍️ التمارين", "solutions" to "✅ التصحيح").forEach { (key, label) ->
+                            listOf("lessons" to "📄 وثائق الدروس", "exercises" to "✍️ التمارين", "solutions" to "✅ التصحيح", "assistant" to "🤖 لم أفهم").forEach { (key, label) ->
                                 Surface(onClick = { onAsk(level, path, subject, key) },
                                     color = CPanel, shape = RoundedCornerShape(10.dp),
                                     modifier = Modifier.weight(1f)) {
