@@ -188,6 +188,7 @@ class MainActivity : ComponentActivity() {
         }.trim().ifBlank { "ما وصلنيش رد واضح، عاود صيفط السؤال." }
     }
 
+    @OptIn(ExperimentalMaterial3Api::class)
     @Composable
     private fun MainScreen() {
         val context = LocalContext.current
